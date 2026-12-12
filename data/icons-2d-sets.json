@@ -1,0 +1,128 @@
+[
+  {
+    "id": "heroicons",
+    "name": "Heroicons",
+    "license": "MIT",
+    "attributionRequired": false,
+    "sourceRepo": "gridaco/icons",
+    "sourceUrl": "https://github.com/tailwindlabs/heroicons",
+    "count": 324
+  },
+  {
+    "id": "lucide-icons",
+    "name": "Lucide Icons",
+    "license": "ISC",
+    "attributionRequired": false,
+    "sourceRepo": "gridaco/icons",
+    "sourceUrl": "https://github.com/lucide-icons/lucide",
+    "count": 350
+  },
+  {
+    "id": "radix-ui-icons",
+    "name": "Radix UI Icons",
+    "license": "MIT",
+    "attributionRequired": false,
+    "sourceRepo": "gridaco/icons",
+    "sourceUrl": "https://github.com/radix-ui/icons",
+    "count": 290
+  },
+  {
+    "id": "octicons",
+    "name": "GitHub Octicons",
+    "license": "MIT",
+    "attributionRequired": false,
+    "sourceRepo": "gridaco/icons",
+    "sourceUrl": "https://github.com/primer/octicons",
+    "count": 271
+  },
+  {
+    "id": "phosphor-icons",
+    "name": "Phosphor Icons",
+    "license": "MIT",
+    "attributionRequired": false,
+    "sourceRepo": "gridaco/icons",
+    "sourceUrl": "https://github.com/phosphor-icons/core",
+    "count": 350
+  },
+  {
+    "id": "reicon",
+    "name": "ReIcon",
+    "license": "MIT",
+    "attributionRequired": false,
+    "sourceRepo": "shaneholloman/open-Icons",
+    "sourceUrl": "https://github.com/dqev/reicon",
+    "count": 350
+  },
+  {
+    "id": "tabler",
+    "name": "Tabler Icons",
+    "license": "MIT",
+    "attributionRequired": false,
+    "sourceRepo": "iconify/icon-sets",
+    "sourceUrl": "https://github.com/tabler/tabler-icons",
+    "count": 350
+  },
+  {
+    "id": "remix-icon",
+    "name": "Remix Icon",
+    "license": "Apache-2.0",
+    "attributionRequired": false,
+    "sourceRepo": "iconify/icon-sets",
+    "sourceUrl": "https://github.com/Remix-Design/RemixIcon",
+    "count": 350
+  },
+  {
+    "id": "bootstrap-icons",
+    "name": "Bootstrap Icons",
+    "license": "MIT",
+    "attributionRequired": false,
+    "sourceRepo": "iconify/icon-sets",
+    "sourceUrl": "https://github.com/twbs/icons",
+    "count": 350
+  },
+  {
+    "id": "iconoir",
+    "name": "Iconoir",
+    "license": "MIT",
+    "attributionRequired": false,
+    "sourceRepo": "iconify/icon-sets",
+    "sourceUrl": "https://github.com/iconoir-icons/iconoir",
+    "count": 350
+  },
+  {
+    "id": "feather",
+    "name": "Feather Icons",
+    "license": "MIT",
+    "attributionRequired": false,
+    "sourceRepo": "iconify/icon-sets",
+    "sourceUrl": "https://github.com/feathericons/feather",
+    "count": 124
+  },
+  {
+    "id": "carbon",
+    "name": "IBM Carbon Icons",
+    "license": "Apache-2.0",
+    "attributionRequired": false,
+    "sourceRepo": "iconify/icon-sets",
+    "sourceUrl": "https://github.com/carbon-design-system/carbon",
+    "count": 350
+  },
+  {
+    "id": "mingcute",
+    "name": "MingCute Icons",
+    "license": "Apache-2.0",
+    "attributionRequired": false,
+    "sourceRepo": "iconify/icon-sets",
+    "sourceUrl": "https://github.com/Richard9394/MingCute",
+    "count": 350
+  },
+  {
+    "id": "solar",
+    "name": "Solar Icons",
+    "license": "CC BY 4.0",
+    "attributionRequired": true,
+    "sourceRepo": "iconify/icon-sets",
+    "sourceUrl": "https://www.figma.com/community/file/1166831539721848736",
+    "count": 350
+  }
+]
