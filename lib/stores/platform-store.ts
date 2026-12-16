@@ -32,7 +32,7 @@ export const usePlatformStore = create<PlatformState>()(
       setPreferred2DColor: (color) => set({ preferred2DColor: color }),
     }),
     {
-      name: "claydrop-platform-preferences",
+      name: "iconova-platform-preferences",
     },
   ),
 );

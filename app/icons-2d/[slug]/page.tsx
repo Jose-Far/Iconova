@@ -13,7 +13,7 @@ import {
   getRelated2DIcons,
   read2DSvgContent,
 } from "@/lib/icons-2d";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { SITE_KEYWORDS, SITE_NAME, SITE_URL } from "@/lib/site";
 
 interface Icon2DDetailPageProps {
   params: Promise<{ slug: string }>;
@@ -54,6 +54,7 @@ export async function generateMetadata({
       absolute: title,
     },
     description,
+    keywords: [...SITE_KEYWORDS, ...icon.tags, `${icon.name} SVG icon`, setName],
     alternates: {
       canonical: `/icons-2d/${icon.slug}`,
     },
@@ -61,6 +62,11 @@ export async function generateMetadata({
       title,
       description,
       url: `${SITE_URL}/icons-2d/${icon.slug}`,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
     },
   };
 }

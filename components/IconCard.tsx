@@ -1,11 +1,14 @@
 "use client";
 
-import type { MouseEvent } from "react";
+import { useState, type CSSProperties, type MouseEvent } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import { ArrowUpRight, Check, Copy, Plus } from "lucide-react";
-import { getIconAltText, type IconItem } from "@/lib/icons";
-import { CATEGORIES, getAttributionHtml } from "@/lib/site";
+import { getIconAttributionSnippets } from "@/lib/attribution";
+import { normalizeDisplayName, type IconVariantOption } from "@/lib/catalog";
+import { getIconAltText, type IconItem } from "@/lib/sources";
+import { getCategoryMetadata } from "@/lib/site";
 import { useToast } from "./Toast";
 import { useTray } from "./TrayProvider";
 
@@ -14,58 +17,98 @@ const BLUR_DATA_URL =
 
 interface IconCardProps {
   icon: IconItem;
+  variants?: IconVariantOption[];
+  displayName?: string;
   priority?: boolean;
 }
 
-export function IconCard({ icon, priority = false }: IconCardProps) {
+export function IconCard({
+  icon,
+  variants,
+  displayName,
+  priority = false,
+}: IconCardProps) {
   const { isInTray, toggleTray, openInspector } = useTray();
   const { showToast } = useToast();
-  const inTray = isInTray(icon.slug);
-  const categoryName = CATEGORIES[icon.category]?.name ?? icon.category;
+
+  const [selectedVariantKey, setSelectedVariantKey] = useState(
+    variants?.[0]?.key ?? "",
+  );
+
+  const activeVariant =
+    variants?.find((v) => v.key === selectedVariantKey) ?? variants?.[0];
+  const activeIcon = activeVariant?.item ?? icon;
+
+  const cleanTitle = displayName ?? normalizeDisplayName(activeIcon.name);
+  const inTray = isInTray(activeIcon.slug);
+  const categoryName = getCategoryMetadata(activeIcon.category).name;
+  const glowColor = activeIcon.dominantColor || "#8B5CF6";
+  const hasMultipleVariants = Boolean(variants && variants.length > 1);
+  const hasPaletteChoices =
+    Boolean(activeIcon.availablePalettes) &&
+    (activeIcon.availablePalettes?.length ?? 0) > 1;
 
   const handleToggleTray = (e: MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
-    toggleTray(icon.slug);
+    toggleTray(activeIcon.slug);
     showToast(
-      inTray ? `Removed ${icon.name} from tray` : `Added ${icon.name} to batch tray`,
+      inTray
+        ? `Removed ${cleanTitle} (${activeVariant?.label ?? activeIcon.style}) from tray`
+        : `Added ${cleanTitle} (${activeVariant?.label ?? activeIcon.style}) to batch tray`,
       "info",
     );
   };
 
   const handleQuickCopy = async (e: MouseEvent<HTMLButtonElement>) => {
     e.stopPropagation();
-    const snippet = getAttributionHtml();
+    const snippet = getIconAttributionSnippets(
+      activeIcon,
+      `/icons/${activeIcon.slug}`,
+    ).html;
     try {
       await navigator.clipboard.writeText(snippet);
-      showToast(`Copied attribution snippet for ${icon.name}`, "success");
+      showToast(`Copied attribution snippet for ${cleanTitle}`, "success");
     } catch {
-      showToast(`Inspect ${icon.name} to copy attribution`, "info");
-      openInspector(icon);
+      showToast(`Inspect ${cleanTitle} to copy attribution`, "info");
+      openInspector(activeIcon);
     }
   };
 
+  const glowStyle: CSSProperties = {
+    background: `radial-gradient(circle at 50% 42%, ${glowColor}29, transparent 74%)`,
+  };
+
   return (
-    <div
-      className={`group relative flex flex-col rounded-2xl border bg-white p-3 transition duration-200 hover:-translate-y-0.5 hover:shadow-lg motion-reduce:transition-none motion-reduce:hover:translate-y-0 dark:bg-[#141414] ${
+    <motion.div
+      whileHover={{ y: -4 }}
+      transition={{ type: "spring", stiffness: 360, damping: 26 }}
+      className={`glass-panel group relative flex flex-col overflow-hidden rounded-2xl border p-3 transition-shadow duration-200 hover:shadow-[var(--shadow-elevated)] ${
         inTray
-          ? "border-violet-500/70 ring-1 ring-violet-500/30 dark:border-violet-400/70"
-          : "border-neutral-200/90 hover:border-neutral-400/80 dark:border-white/10 dark:hover:border-violet-400/50"
+          ? "border-violet-500/75 ring-1 ring-violet-500/35"
+          : "border-[var(--color-glass-border)] hover:border-violet-400/50"
       }`}
     >
+      {/* Subtle dominantColor ambient hover aura */}
+      <span
+        aria-hidden="true"
+        style={glowStyle}
+        className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+      />
+
       {/* Top-corner hover/selection micro actions */}
       <button
         type="button"
         onClick={handleToggleTray}
         aria-label={
           inTray
-            ? `Remove ${icon.name} from batch tray`
-            : `Add ${icon.name} to batch tray`
+            ? `Remove ${cleanTitle} from batch tray`
+            : `Add ${cleanTitle} to batch tray`
         }
         title={inTray ? "In batch tray" : "Add to batch tray"}
         className={`absolute top-2.5 left-2.5 z-10 inline-flex h-7 w-7 items-center justify-center rounded-lg border text-xs transition focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500 ${
           inTray
-            ? "border-violet-500 bg-gradient-to-r from-violet-600 to-blue-600 text-white opacity-100 shadow-xs"
-            : "border-neutral-200 bg-white/95 text-neutral-700 opacity-0 shadow-xs group-hover:opacity-100 hover:border-neutral-300 hover:text-[#121212] dark:border-white/15 dark:bg-neutral-900/95 dark:text-neutral-200 dark:hover:text-white"
+            ? "border-violet-500 bg-gradient-to-r from-violet-600 to-cyan-600 text-white opacity-100 shadow-xs"
+            : "border-[var(--color-border)] bg-[var(--color-surface-solid)] text-[var(--color-ink-muted)] opacity-0 shadow-xs group-hover:opacity-100 hover:text-[var(--color-ink)]"
         }`}
       >
         {inTray ? (
@@ -78,55 +121,101 @@ export function IconCard({ icon, priority = false }: IconCardProps) {
       <button
         type="button"
         onClick={handleQuickCopy}
-        aria-label={`Copy attribution snippet for ${icon.name}`}
+        aria-label={`Copy attribution snippet for ${cleanTitle}`}
         title="Copy attribution snippet"
-        className="absolute top-2.5 right-2.5 z-10 inline-flex h-7 w-7 items-center justify-center rounded-lg border border-neutral-200 bg-white/95 text-neutral-700 opacity-0 shadow-xs transition group-hover:opacity-100 hover:border-neutral-300 hover:text-[#121212] focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500 dark:border-white/15 dark:bg-neutral-900/95 dark:text-neutral-200 dark:hover:text-white"
+        className="absolute top-2.5 right-2.5 z-10 inline-flex h-7 w-7 items-center justify-center rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-solid)] text-[var(--color-ink-muted)] opacity-0 shadow-xs transition group-hover:opacity-100 hover:text-[var(--color-ink)] focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500"
       >
         <Copy className="h-3.5 w-3.5" aria-hidden="true" />
       </button>
 
-      {/* Main tile opens Quick Inspector Modal */}
-      <button
-        type="button"
-        onClick={() => openInspector(icon)}
-        aria-label={`Inspect ${icon.name} 3D icon`}
-        className="relative flex aspect-square w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl bg-[radial-gradient(circle_at_50%_35%,rgba(139,92,246,0.14),rgba(59,130,246,0.05)_58%,transparent_84%)] bg-neutral-100/80 p-3.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500 dark:bg-[radial-gradient(circle_at_50%_35%,rgba(139,92,246,0.22),rgba(59,130,246,0.07)_58%,rgba(13,13,13,0.4)_90%)] dark:bg-[#0E0E0E]"
-      >
-        <Image
-          src={icon.preview}
-          alt={getIconAltText(icon.name)}
-          width={500}
-          height={500}
-          sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 210px"
-          loading={priority ? "eager" : "lazy"}
-          priority={priority}
-          placeholder="blur"
-          blurDataURL={BLUR_DATA_URL}
-          className="h-full w-full object-contain transition duration-300 group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
-        />
-      </button>
+      {/* Main WebP preview tile opens Quick Inspector Modal */}
+      <div className="relative">
+        <button
+          type="button"
+          onClick={() => openInspector(activeIcon)}
+          aria-label={`Inspect ${cleanTitle} icon`}
+          className="relative flex aspect-square w-full cursor-pointer items-center justify-center overflow-hidden rounded-xl bg-black/[0.03] p-3.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500 dark:bg-white/[0.03]"
+        >
+          <span
+            aria-hidden="true"
+            style={glowStyle}
+            className="pointer-events-none absolute inset-2 rounded-full opacity-55 blur-xl transition-opacity duration-300 group-hover:opacity-95"
+          />
+          <Image
+            src={activeIcon.preview}
+            alt={getIconAltText(cleanTitle, activeIcon.style)}
+            width={500}
+            height={500}
+            sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 210px"
+            loading={priority ? "eager" : "lazy"}
+            priority={priority}
+            placeholder="blur"
+            blurDataURL={BLUR_DATA_URL}
+            className="relative z-[1] h-full w-full object-contain drop-shadow-[0_10px_18px_rgba(0,0,0,0.22)] transition duration-200 group-hover:scale-105"
+          />
+        </button>
 
-      <div className="mt-2.5 flex items-center justify-between gap-1.5 px-0.5">
+        {/* Inline Variant Toggle (Clay / Color) or Palette indicator */}
+        {hasMultipleVariants && variants ? (
+          <div
+            role="group"
+            aria-label={`Switch finish for ${cleanTitle}`}
+            onClick={(e) => e.stopPropagation()}
+            className="glass-panel absolute right-1.5 bottom-1.5 z-10 inline-flex rounded-full border p-0.5 shadow-sm"
+          >
+            {variants.map((variant) => {
+              const selected = variant.key === activeVariant?.key;
+              return (
+                <button
+                  key={variant.key}
+                  type="button"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setSelectedVariantKey(variant.key);
+                  }}
+                  aria-pressed={selected}
+                  className={`rounded-full px-2 py-0.5 text-[10px] font-semibold transition ${
+                    selected
+                      ? "bg-[#0f172a] text-white dark:bg-white dark:text-[#08090e]"
+                      : "text-[var(--color-ink-muted)] hover:text-[var(--color-ink)]"
+                  }`}
+                >
+                  {variant.label}
+                </button>
+              );
+            })}
+          </div>
+        ) : (
+          hasPaletteChoices && (
+            <span className="glass-panel pointer-events-none absolute right-1.5 bottom-1.5 z-10 rounded-full border px-2 py-0.5 font-mono text-[10px] font-medium text-[var(--color-ink-muted)]">
+              {activeIcon.availablePalettes?.length} palettes
+            </span>
+          )
+        )}
+      </div>
+
+      <div className="relative z-10 mt-2.5 flex items-center justify-between gap-1.5 px-0.5">
         <div className="min-w-0">
           <Link
-            href={`/icons/${icon.slug}`}
-            className="inline-flex max-w-full items-center gap-1 truncate text-xs font-semibold text-[#121212] transition hover:text-violet-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500 sm:text-sm dark:text-neutral-100 dark:hover:text-violet-300"
+            href={`/icons/${activeIcon.slug}`}
+            title={cleanTitle}
+            className="inline-flex max-w-full items-center gap-1 truncate text-xs font-semibold text-[var(--color-ink)] transition hover:text-violet-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500 sm:text-sm dark:hover:text-violet-300"
           >
-            <span className="truncate">{icon.name}</span>
+            <span className="truncate">{cleanTitle}</span>
           </Link>
-          <p className="truncate font-mono text-[11px] text-neutral-500 dark:text-neutral-400">
+          <p className="truncate font-mono text-[11px] text-[var(--color-ink-muted)]">
             {categoryName}
           </p>
         </div>
         <Link
-          href={`/icons/${icon.slug}`}
-          aria-label={`Open ${icon.name} detail page`}
-          title={`Open ${icon.name} page`}
-          className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-neutral-200/80 text-neutral-500 transition hover:border-violet-400/60 hover:text-violet-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500 dark:border-white/10 dark:text-neutral-400 dark:hover:text-violet-300"
+          href={`/icons/${activeIcon.slug}`}
+          aria-label={`Open ${cleanTitle} detail page`}
+          title={`Open ${cleanTitle} (${activeVariant?.label ?? activeIcon.style})`}
+          className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-lg border border-[var(--color-border)] text-[var(--color-ink-muted)] transition hover:border-violet-400/60 hover:text-violet-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500 dark:hover:text-violet-300"
         >
           <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
         </Link>
       </div>
-    </div>
+    </motion.div>
   );
 }

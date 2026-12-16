@@ -1,0 +1,2808 @@
+{
+  "_comment": "Manual overrides keyed by icon slug. Includes published visibility, typo fixes, clean display names without variant suffixes, and reviewed category mappings.",
+  "icons": {
+    "rocket": {
+      "name": "Rocket",
+      "category": "startup",
+      "tags": [
+        "launch",
+        "growth",
+        "boost",
+        "space",
+        "ship",
+        "saas"
+      ],
+      "description": "Soft clay 3D rocket taking off with smooth rounded fins and glossy porthole, ideal for product launches and onboarding heroes.",
+      "featured": true,
+      "published": false,
+      "createdAt": "2026-12-10"
+    },
+    "shield": {
+      "name": "Shield",
+      "category": "security",
+      "tags": [
+        "protection",
+        "trust",
+        "safe",
+        "guard",
+        "verified",
+        "defense"
+      ],
+      "description": "Tactile 3D clay shield with soft beveled edges and centered emblem, built for security guarantees and trust badges.",
+      "featured": true,
+      "published": false,
+      "createdAt": "2026-12-09"
+    },
+    "lightbulb": {
+      "name": "Lightbulb",
+      "category": "startup",
+      "tags": [
+        "idea",
+        "innovation",
+        "creative",
+        "spark",
+        "brainstorm",
+        "tips"
+      ],
+      "description": "Warm glowing 3D clay lightbulb with matte ceramic base, suited for feature highlights, insights, and creative tools.",
+      "featured": true,
+      "published": false,
+      "createdAt": "2026-12-08"
+    },
+    "wallet": {
+      "name": "Wallet",
+      "category": "finance",
+      "tags": [
+        "money",
+        "payment",
+        "billing",
+        "card",
+        "fintech",
+        "checkout"
+      ],
+      "description": "Rounded 3D clay wallet with tucked card edge and clasp detail, tailored for billing screens and fintech apps.",
+      "featured": true,
+      "published": false,
+      "createdAt": "2026-12-07"
+    },
+    "chat-bubble": {
+      "name": "Chat Bubble",
+      "category": "communication",
+      "tags": [
+        "message",
+        "support",
+        "feedback",
+        "comment",
+        "social",
+        "inbox"
+      ],
+      "description": "Playful 3D clay speech bubble with soft typing dots, designed for customer support widgets and messaging UIs.",
+      "featured": true,
+      "published": false,
+      "createdAt": "2026-12-06"
+    },
+    "gear": {
+      "name": "Gear",
+      "category": "startup",
+      "tags": [
+        "settings",
+        "automation",
+        "workflow",
+        "config",
+        "engineering",
+        "cog"
+      ],
+      "description": "Smooth matte 3D clay cogwheel with rounded teeth, crafted for settings dashboards and automation workflows.",
+      "featured": true,
+      "published": false,
+      "createdAt": "2026-12-05"
+    },
+    "cloud": {
+      "name": "Cloud",
+      "category": "communication",
+      "tags": [
+        "storage",
+        "sync",
+        "upload",
+        "hosting",
+        "backup",
+        "saas"
+      ],
+      "description": "Fluffy multi-lobe 3D clay cloud with velvety shading, ideal for cloud infrastructure and sync status graphics.",
+      "featured": false,
+      "published": false,
+      "createdAt": "2026-12-04"
+    },
+    "heart": {
+      "name": "Heart",
+      "category": "communication",
+      "tags": [
+        "like",
+        "favorite",
+        "health",
+        "love",
+        "care",
+        "social"
+      ],
+      "description": "Plump glossy 3D clay heart with subtle ambient highlight, great for likes, appreciation, and wellness apps.",
+      "featured": false,
+      "published": false,
+      "createdAt": "2026-12-03"
+    },
+    "lock": {
+      "name": "Lock",
+      "category": "security",
+      "tags": [
+        "privacy",
+        "password",
+        "auth",
+        "secure",
+        "login",
+        "encryption"
+      ],
+      "description": "Chunky 3D clay padlock with smooth metallic-matte shackle, ready for login gates and privacy notices.",
+      "featured": false,
+      "published": false,
+      "createdAt": "2026-12-02"
+    },
+    "camera": {
+      "name": "Camera",
+      "category": "communication",
+      "tags": [
+        "photo",
+        "media",
+        "creator",
+        "capture",
+        "studio",
+        "lens"
+      ],
+      "description": "Compact 3D clay camera featuring recessed glass lens and pastel shutter button for creator tools.",
+      "featured": false,
+      "published": false,
+      "createdAt": "2026-12-01"
+    },
+    "chart": {
+      "name": "Chart",
+      "category": "finance",
+      "tags": [
+        "analytics",
+        "revenue",
+        "growth",
+        "metrics",
+        "kpi",
+        "dashboard"
+      ],
+      "description": "Three-bar 3D clay analytics chart with upward step silhouette for KPI cards and pitch slides.",
+      "featured": false,
+      "published": false,
+      "createdAt": "2026-11-30"
+    },
+    "bell": {
+      "name": "Bell",
+      "category": "communication",
+      "tags": [
+        "notification",
+        "alert",
+        "reminder",
+        "updates",
+        "inbox",
+        "ring"
+      ],
+      "description": "Minimal 3D clay notification bell with rounded clapper sphere for alerts, newsletters, and reminders.",
+      "featured": false,
+      "published": false,
+      "createdAt": "2026-11-29"
+    },
+    "3d-clay": {
+      "name": "3D",
+      "category": "design",
+      "tags": [
+        "3d",
+        "clay",
+        "3dicons",
+        "general",
+        "design"
+      ]
+    },
+    "3d-coin-clay": {
+      "name": "3D Coin",
+      "category": "finance",
+      "tags": [
+        "3d",
+        "coin",
+        "clay",
+        "3dicons",
+        "finance"
+      ]
+    },
+    "3d-coin-color": {
+      "name": "3D Coin",
+      "category": "finance",
+      "tags": [
+        "3d",
+        "coin",
+        "color",
+        "3dicons",
+        "finance"
+      ]
+    },
+    "3d-color": {
+      "name": "3D",
+      "category": "design",
+      "tags": [
+        "3d",
+        "color",
+        "3dicons",
+        "general",
+        "design"
+      ]
+    },
+    "at-clay": {
+      "name": "At",
+      "category": "communication",
+      "tags": [
+        "at",
+        "clay",
+        "3dicons",
+        "communication"
+      ]
+    },
+    "at-color": {
+      "name": "At",
+      "category": "communication",
+      "tags": [
+        "at",
+        "color",
+        "3dicons",
+        "communication"
+      ]
+    },
+    "axe-clay": {
+      "name": "Axe",
+      "category": "tools",
+      "tags": [
+        "axe",
+        "clay",
+        "3dicons",
+        "general",
+        "tools"
+      ]
+    },
+    "axe-color": {
+      "name": "Axe",
+      "category": "tools",
+      "tags": [
+        "axe",
+        "color",
+        "3dicons",
+        "general",
+        "tools"
+      ]
+    },
+    "back-clay": {
+      "name": "Back",
+      "category": "media",
+      "tags": [
+        "back",
+        "clay",
+        "3dicons",
+        "media"
+      ]
+    },
+    "back-color": {
+      "name": "Back",
+      "category": "media",
+      "tags": [
+        "back",
+        "color",
+        "3dicons",
+        "media"
+      ]
+    },
+    "backward-clay": {
+      "name": "Backward",
+      "category": "media",
+      "tags": [
+        "backward",
+        "clay",
+        "3dicons",
+        "media"
+      ]
+    },
+    "backward-color": {
+      "name": "Backward",
+      "category": "media",
+      "tags": [
+        "backward",
+        "color",
+        "3dicons",
+        "media"
+      ]
+    },
+    "bag-clay": {
+      "name": "Bag",
+      "category": "shopping",
+      "tags": [
+        "bag",
+        "clay",
+        "3dicons",
+        "finance",
+        "shopping"
+      ]
+    },
+    "bag-color": {
+      "name": "Bag",
+      "category": "shopping",
+      "tags": [
+        "bag",
+        "color",
+        "3dicons",
+        "finance",
+        "shopping"
+      ]
+    },
+    "battery-clay": {
+      "name": "Battery",
+      "category": "devices",
+      "tags": [
+        "battery",
+        "clay",
+        "3dicons",
+        "communication",
+        "devices"
+      ]
+    },
+    "battery-color": {
+      "name": "Battery",
+      "category": "devices",
+      "tags": [
+        "battery",
+        "color",
+        "3dicons",
+        "communication",
+        "devices"
+      ]
+    },
+    "blender-clay": {
+      "name": "Blender",
+      "category": "design",
+      "tags": [
+        "blender",
+        "clay",
+        "3dicons",
+        "general",
+        "design"
+      ]
+    },
+    "blender-color": {
+      "name": "Blender",
+      "category": "design",
+      "tags": [
+        "blender",
+        "color",
+        "3dicons",
+        "general",
+        "design"
+      ]
+    },
+    "bookmark-clay": {
+      "name": "Bookmark",
+      "category": "interface",
+      "tags": [
+        "bookmark",
+        "clay",
+        "3dicons",
+        "people",
+        "interface"
+      ]
+    },
+    "bookmark-color": {
+      "name": "Bookmark",
+      "category": "interface",
+      "tags": [
+        "bookmark",
+        "color",
+        "3dicons",
+        "people",
+        "interface"
+      ]
+    },
+    "bookmark-fav-clay": {
+      "name": "Bookmark Fav",
+      "category": "interface",
+      "tags": [
+        "bookmark",
+        "fav",
+        "clay",
+        "3dicons",
+        "people",
+        "interface"
+      ]
+    },
+    "bookmark-fav-color": {
+      "name": "Bookmark Fav",
+      "category": "interface",
+      "tags": [
+        "bookmark",
+        "fav",
+        "color",
+        "3dicons",
+        "people",
+        "interface"
+      ]
+    },
+    "boy-clay": {
+      "name": "Boy",
+      "category": "people",
+      "tags": [
+        "boy",
+        "clay",
+        "3dicons",
+        "people"
+      ]
+    },
+    "boy-color": {
+      "name": "Boy",
+      "category": "people",
+      "tags": [
+        "boy",
+        "color",
+        "3dicons",
+        "people"
+      ]
+    },
+    "brush-clay": {
+      "name": "Brush",
+      "category": "design",
+      "tags": [
+        "brush",
+        "clay",
+        "3dicons",
+        "design"
+      ]
+    },
+    "brush-color": {
+      "name": "Brush",
+      "category": "design",
+      "tags": [
+        "brush",
+        "color",
+        "3dicons",
+        "design"
+      ]
+    },
+    "bucket-clay": {
+      "name": "Bucket",
+      "category": "tools",
+      "tags": [
+        "bucket",
+        "clay",
+        "3dicons",
+        "design",
+        "tools"
+      ]
+    },
+    "bucket-color": {
+      "name": "Bucket",
+      "category": "tools",
+      "tags": [
+        "bucket",
+        "color",
+        "3dicons",
+        "design",
+        "tools"
+      ]
+    },
+    "bulb-clay": {
+      "name": "Bulb",
+      "category": "startup",
+      "tags": [
+        "bulb",
+        "clay",
+        "3dicons",
+        "startup"
+      ]
+    },
+    "bulb-color": {
+      "name": "Bulb",
+      "category": "startup",
+      "tags": [
+        "bulb",
+        "color",
+        "3dicons",
+        "startup"
+      ]
+    },
+    "calculator-clay": {
+      "name": "Calculator",
+      "category": "office",
+      "tags": [
+        "calculator",
+        "clay",
+        "3dicons",
+        "communication",
+        "office"
+      ]
+    },
+    "calculator-color": {
+      "name": "Calculator",
+      "category": "office",
+      "tags": [
+        "calculator",
+        "color",
+        "3dicons",
+        "communication",
+        "office"
+      ]
+    },
+    "calender-clay": {
+      "name": "Calendar",
+      "category": "events",
+      "tags": [
+        "calendar",
+        "clay",
+        "3dicons",
+        "general",
+        "events"
+      ]
+    },
+    "calender-color": {
+      "name": "Calendar",
+      "category": "events",
+      "tags": [
+        "calendar",
+        "color",
+        "3dicons",
+        "general",
+        "events"
+      ]
+    },
+    "camera-clay": {
+      "name": "Camera",
+      "category": "media",
+      "tags": [
+        "camera",
+        "clay",
+        "3dicons",
+        "media"
+      ]
+    },
+    "camera-color": {
+      "name": "Camera",
+      "category": "media",
+      "tags": [
+        "camera",
+        "color",
+        "3dicons",
+        "media"
+      ]
+    },
+    "can-clay": {
+      "name": "Can",
+      "category": "food",
+      "tags": [
+        "can",
+        "clay",
+        "3dicons",
+        "general",
+        "food"
+      ]
+    },
+    "can-color": {
+      "name": "Can",
+      "category": "food",
+      "tags": [
+        "can",
+        "color",
+        "3dicons",
+        "general",
+        "food"
+      ]
+    },
+    "card-clay": {
+      "name": "Card",
+      "category": "finance",
+      "tags": [
+        "card",
+        "clay",
+        "3dicons",
+        "finance"
+      ]
+    },
+    "card-color": {
+      "name": "Card",
+      "category": "finance",
+      "tags": [
+        "card",
+        "color",
+        "3dicons",
+        "finance"
+      ]
+    },
+    "chart-clay": {
+      "name": "Chart",
+      "category": "charts",
+      "tags": [
+        "chart",
+        "clay",
+        "3dicons",
+        "finance",
+        "charts"
+      ]
+    },
+    "chart-color": {
+      "name": "Chart",
+      "category": "charts",
+      "tags": [
+        "chart",
+        "color",
+        "3dicons",
+        "finance",
+        "charts"
+      ]
+    },
+    "chat-bubble-clay": {
+      "name": "Chat Bubble",
+      "category": "communication",
+      "tags": [
+        "chat",
+        "bubble",
+        "clay",
+        "3dicons",
+        "people",
+        "communication"
+      ]
+    },
+    "chat-bubble-color": {
+      "name": "Chat Bubble",
+      "category": "communication",
+      "tags": [
+        "chat",
+        "bubble",
+        "color",
+        "3dicons",
+        "people",
+        "communication"
+      ]
+    },
+    "chat-clay": {
+      "name": "Chat",
+      "category": "communication",
+      "tags": [
+        "chat",
+        "clay",
+        "3dicons",
+        "people",
+        "communication"
+      ]
+    },
+    "chat-color": {
+      "name": "Chat",
+      "category": "communication",
+      "tags": [
+        "chat",
+        "color",
+        "3dicons",
+        "people",
+        "communication"
+      ]
+    },
+    "chat-text-clay": {
+      "name": "Chat Text",
+      "category": "communication",
+      "tags": [
+        "chat",
+        "text",
+        "clay",
+        "3dicons",
+        "people",
+        "communication"
+      ]
+    },
+    "chat-text-color": {
+      "name": "Chat Text",
+      "category": "communication",
+      "tags": [
+        "chat",
+        "text",
+        "color",
+        "3dicons",
+        "people",
+        "communication"
+      ]
+    },
+    "chess-clay": {
+      "name": "Chess",
+      "category": "sports",
+      "tags": [
+        "chess",
+        "clay",
+        "3dicons",
+        "design",
+        "sports"
+      ]
+    },
+    "chess-color": {
+      "name": "Chess",
+      "category": "sports",
+      "tags": [
+        "chess",
+        "color",
+        "3dicons",
+        "design",
+        "sports"
+      ]
+    },
+    "circle-clay": {
+      "name": "Circle",
+      "category": "shapes",
+      "tags": [
+        "circle",
+        "clay",
+        "3dicons",
+        "design",
+        "shapes"
+      ]
+    },
+    "circle-color": {
+      "name": "Circle",
+      "category": "shapes",
+      "tags": [
+        "circle",
+        "color",
+        "3dicons",
+        "design",
+        "shapes"
+      ]
+    },
+    "clock-clay": {
+      "name": "Clock",
+      "category": "interface",
+      "tags": [
+        "clock",
+        "clay",
+        "3dicons",
+        "communication",
+        "interface"
+      ]
+    },
+    "clock-color": {
+      "name": "Clock",
+      "category": "interface",
+      "tags": [
+        "clock",
+        "color",
+        "3dicons",
+        "communication",
+        "interface"
+      ]
+    },
+    "color-palette-clay": {
+      "name": "Color Palette",
+      "category": "design",
+      "tags": [
+        "color",
+        "palette",
+        "clay",
+        "3dicons",
+        "design"
+      ]
+    },
+    "color-palette-color": {
+      "name": "Color Palette",
+      "category": "design",
+      "tags": [
+        "color",
+        "palette",
+        "3dicons",
+        "design"
+      ]
+    },
+    "computer-clay": {
+      "name": "Computer",
+      "category": "devices",
+      "tags": [
+        "computer",
+        "clay",
+        "3dicons",
+        "media",
+        "devices"
+      ]
+    },
+    "computer-color": {
+      "name": "Computer",
+      "category": "devices",
+      "tags": [
+        "computer",
+        "color",
+        "3dicons",
+        "media",
+        "devices"
+      ]
+    },
+    "copy-clay": {
+      "name": "Copy",
+      "category": "files",
+      "tags": [
+        "copy",
+        "clay",
+        "3dicons",
+        "design",
+        "files"
+      ]
+    },
+    "copy-color": {
+      "name": "Copy",
+      "category": "files",
+      "tags": [
+        "copy",
+        "color",
+        "3dicons",
+        "design",
+        "files"
+      ]
+    },
+    "crown-clay": {
+      "name": "Crow",
+      "category": "fashion",
+      "tags": [
+        "crown",
+        "clay",
+        "3dicons",
+        "communication",
+        "fashion"
+      ]
+    },
+    "crown-color": {
+      "name": "Crow",
+      "category": "fashion",
+      "tags": [
+        "crown",
+        "color",
+        "3dicons",
+        "communication",
+        "fashion"
+      ]
+    },
+    "cube-clay": {
+      "name": "Cube",
+      "category": "shapes",
+      "tags": [
+        "cube",
+        "clay",
+        "3dicons",
+        "design",
+        "shapes"
+      ]
+    },
+    "cube-color": {
+      "name": "Cube",
+      "category": "shapes",
+      "tags": [
+        "cube",
+        "color",
+        "3dicons",
+        "design",
+        "shapes"
+      ]
+    },
+    "cup-clay": {
+      "name": "Cup",
+      "category": "food",
+      "tags": [
+        "cup",
+        "clay",
+        "3dicons",
+        "communication",
+        "food"
+      ]
+    },
+    "cup-color": {
+      "name": "Cup",
+      "category": "food",
+      "tags": [
+        "cup",
+        "color",
+        "3dicons",
+        "communication",
+        "food"
+      ]
+    },
+    "dollar-clay": {
+      "name": "Dollar",
+      "category": "finance",
+      "tags": [
+        "dollar",
+        "clay",
+        "3dicons",
+        "finance"
+      ]
+    },
+    "dollar-color": {
+      "name": "Dollar",
+      "category": "finance",
+      "tags": [
+        "dollar",
+        "color",
+        "3dicons",
+        "finance"
+      ]
+    },
+    "eth-clay": {
+      "name": "Eth",
+      "category": "finance",
+      "tags": [
+        "eth",
+        "clay",
+        "3dicons",
+        "finance"
+      ]
+    },
+    "eth-color": {
+      "name": "Eth",
+      "category": "finance",
+      "tags": [
+        "eth",
+        "color",
+        "3dicons",
+        "finance"
+      ]
+    },
+    "euro-clay": {
+      "name": "Euro",
+      "category": "finance",
+      "tags": [
+        "euro",
+        "clay",
+        "3dicons",
+        "finance"
+      ]
+    },
+    "euro-color": {
+      "name": "Euro",
+      "category": "finance",
+      "tags": [
+        "euro",
+        "color",
+        "3dicons",
+        "finance"
+      ]
+    },
+    "explorer-clay": {
+      "name": "Explorer",
+      "category": "travel",
+      "tags": [
+        "explorer",
+        "clay",
+        "3dicons",
+        "communication",
+        "travel"
+      ]
+    },
+    "explorer-color": {
+      "name": "Explorer",
+      "category": "travel",
+      "tags": [
+        "explorer",
+        "color",
+        "3dicons",
+        "communication",
+        "travel"
+      ]
+    },
+    "eyedropper-clay": {
+      "name": "Eyedropper",
+      "category": "design",
+      "tags": [
+        "eyedropper",
+        "clay",
+        "3dicons",
+        "design"
+      ]
+    },
+    "eyedropper-color": {
+      "name": "Eyedropper",
+      "category": "design",
+      "tags": [
+        "eyedropper",
+        "color",
+        "3dicons",
+        "design"
+      ]
+    },
+    "fav-folder-clay": {
+      "name": "Fav Folder",
+      "category": "files",
+      "tags": [
+        "fav",
+        "folder",
+        "clay",
+        "3dicons",
+        "files"
+      ]
+    },
+    "fav-folder-color": {
+      "name": "Fav Folder",
+      "category": "files",
+      "tags": [
+        "fav",
+        "folder",
+        "color",
+        "3dicons",
+        "files"
+      ]
+    },
+    "figma-clay": {
+      "name": "Figma",
+      "category": "design",
+      "tags": [
+        "figma",
+        "clay",
+        "3dicons",
+        "general",
+        "design"
+      ]
+    },
+    "figma-color": {
+      "name": "Figma",
+      "category": "design",
+      "tags": [
+        "figma",
+        "color",
+        "3dicons",
+        "general",
+        "design"
+      ]
+    },
+    "file-clay": {
+      "name": "File",
+      "category": "files",
+      "tags": [
+        "file",
+        "clay",
+        "3dicons",
+        "files"
+      ]
+    },
+    "file-color": {
+      "name": "File",
+      "category": "files",
+      "tags": [
+        "file",
+        "color",
+        "3dicons",
+        "files"
+      ]
+    },
+    "file-fav-clay": {
+      "name": "File Fav",
+      "category": "files",
+      "tags": [
+        "file",
+        "fav",
+        "clay",
+        "3dicons",
+        "files"
+      ]
+    },
+    "file-fav-color": {
+      "name": "File Fav",
+      "category": "files",
+      "tags": [
+        "file",
+        "fav",
+        "color",
+        "3dicons",
+        "files"
+      ]
+    },
+    "file-plus-clay": {
+      "name": "File Plus",
+      "category": "files",
+      "tags": [
+        "file",
+        "plus",
+        "clay",
+        "3dicons",
+        "files"
+      ]
+    },
+    "file-plus-color": {
+      "name": "File Plus",
+      "category": "files",
+      "tags": [
+        "file",
+        "plus",
+        "color",
+        "3dicons",
+        "files"
+      ]
+    },
+    "file-text-clay": {
+      "name": "File Text",
+      "category": "files",
+      "tags": [
+        "file",
+        "text",
+        "clay",
+        "3dicons",
+        "files"
+      ]
+    },
+    "file-text-color": {
+      "name": "File Text",
+      "category": "files",
+      "tags": [
+        "file",
+        "text",
+        "color",
+        "3dicons",
+        "files"
+      ]
+    },
+    "fire-clay": {
+      "name": "Fire",
+      "category": "nature",
+      "tags": [
+        "fire",
+        "clay",
+        "3dicons",
+        "startup",
+        "nature"
+      ]
+    },
+    "fire-color": {
+      "name": "Fire",
+      "category": "nature",
+      "tags": [
+        "fire",
+        "color",
+        "3dicons",
+        "startup",
+        "nature"
+      ]
+    },
+    "flag-clay": {
+      "name": "Flag",
+      "category": "interface",
+      "tags": [
+        "flag",
+        "clay",
+        "3dicons",
+        "general",
+        "interface"
+      ]
+    },
+    "flag-color": {
+      "name": "Flag",
+      "category": "interface",
+      "tags": [
+        "flag",
+        "color",
+        "3dicons",
+        "general",
+        "interface"
+      ]
+    },
+    "flash-clay": {
+      "name": "Flash",
+      "category": "weather",
+      "tags": [
+        "flash",
+        "clay",
+        "3dicons",
+        "general",
+        "weather"
+      ]
+    },
+    "flash-color": {
+      "name": "Flash",
+      "category": "weather",
+      "tags": [
+        "flash",
+        "color",
+        "3dicons",
+        "general",
+        "weather"
+      ]
+    },
+    "folder-clay": {
+      "name": "Folder",
+      "category": "files",
+      "tags": [
+        "folder",
+        "clay",
+        "3dicons",
+        "files"
+      ]
+    },
+    "folder-color": {
+      "name": "Folder",
+      "category": "files",
+      "tags": [
+        "folder",
+        "color",
+        "3dicons",
+        "files"
+      ]
+    },
+    "forward-clay": {
+      "name": "Forward",
+      "category": "media",
+      "tags": [
+        "forward",
+        "clay",
+        "3dicons",
+        "media"
+      ]
+    },
+    "forward-color": {
+      "name": "Forward",
+      "category": "media",
+      "tags": [
+        "forward",
+        "color",
+        "3dicons",
+        "media"
+      ]
+    },
+    "gift-clay": {
+      "name": "Gift",
+      "category": "shopping",
+      "tags": [
+        "gift",
+        "clay",
+        "3dicons",
+        "communication",
+        "shopping"
+      ]
+    },
+    "gift-color": {
+      "name": "Gift",
+      "category": "shopping",
+      "tags": [
+        "gift",
+        "color",
+        "3dicons",
+        "communication",
+        "shopping"
+      ]
+    },
+    "girl-clay": {
+      "name": "Girl",
+      "category": "people",
+      "tags": [
+        "girl",
+        "clay",
+        "3dicons",
+        "people"
+      ]
+    },
+    "girl-color": {
+      "name": "Girl",
+      "category": "people",
+      "tags": [
+        "girl",
+        "color",
+        "3dicons",
+        "people"
+      ]
+    },
+    "glass-clay": {
+      "name": "Glass",
+      "category": "food",
+      "tags": [
+        "glass",
+        "clay",
+        "3dicons",
+        "general",
+        "food"
+      ]
+    },
+    "glass-color": {
+      "name": "Glass",
+      "category": "food",
+      "tags": [
+        "glass",
+        "color",
+        "3dicons",
+        "general",
+        "food"
+      ]
+    },
+    "gym-clay": {
+      "name": "Gym",
+      "category": "sports",
+      "tags": [
+        "gym",
+        "clay",
+        "3dicons",
+        "general",
+        "sports"
+      ]
+    },
+    "gym-color": {
+      "name": "Gym",
+      "category": "sports",
+      "tags": [
+        "gym",
+        "color",
+        "3dicons",
+        "general",
+        "sports"
+      ]
+    },
+    "headphone-clay": {
+      "name": "Headphone",
+      "category": "media",
+      "tags": [
+        "headphone",
+        "clay",
+        "3dicons",
+        "media"
+      ]
+    },
+    "headphone-color": {
+      "name": "Headphone",
+      "category": "media",
+      "tags": [
+        "headphone",
+        "color",
+        "3dicons",
+        "media"
+      ]
+    },
+    "heart-clay": {
+      "name": "Heart",
+      "category": "health",
+      "tags": [
+        "heart",
+        "clay",
+        "3dicons",
+        "people",
+        "health"
+      ]
+    },
+    "heart-color": {
+      "name": "Heart",
+      "category": "health",
+      "tags": [
+        "heart",
+        "color",
+        "3dicons",
+        "people",
+        "health"
+      ]
+    },
+    "key-clay": {
+      "name": "Key",
+      "category": "security",
+      "tags": [
+        "key",
+        "clay",
+        "3dicons",
+        "finance",
+        "security"
+      ]
+    },
+    "key-color": {
+      "name": "Key",
+      "category": "security",
+      "tags": [
+        "key",
+        "color",
+        "3dicons",
+        "finance",
+        "security"
+      ]
+    },
+    "lab-clay": {
+      "name": "Lab",
+      "category": "science",
+      "tags": [
+        "lab",
+        "clay",
+        "3dicons",
+        "general",
+        "science"
+      ]
+    },
+    "lab-color": {
+      "name": "Lab",
+      "category": "science",
+      "tags": [
+        "lab",
+        "color",
+        "3dicons",
+        "general",
+        "science"
+      ]
+    },
+    "link-clay": {
+      "name": "Link",
+      "category": "interface",
+      "tags": [
+        "link",
+        "clay",
+        "3dicons",
+        "communication",
+        "interface"
+      ]
+    },
+    "link-color": {
+      "name": "Link",
+      "category": "interface",
+      "tags": [
+        "link",
+        "color",
+        "3dicons",
+        "communication",
+        "interface"
+      ]
+    },
+    "location-clay": {
+      "name": "Location",
+      "category": "travel",
+      "tags": [
+        "location",
+        "clay",
+        "3dicons",
+        "communication",
+        "travel"
+      ]
+    },
+    "location-color": {
+      "name": "Location",
+      "category": "travel",
+      "tags": [
+        "location",
+        "color",
+        "3dicons",
+        "communication",
+        "travel"
+      ]
+    },
+    "lock-clay": {
+      "name": "Lock",
+      "category": "security",
+      "tags": [
+        "lock",
+        "clay",
+        "3dicons",
+        "finance",
+        "security"
+      ]
+    },
+    "lock-color": {
+      "name": "Lock",
+      "category": "security",
+      "tags": [
+        "lock",
+        "color",
+        "3dicons",
+        "finance",
+        "security"
+      ]
+    },
+    "locker-clay": {
+      "name": "Locker",
+      "category": "security",
+      "tags": [
+        "locker",
+        "clay",
+        "3dicons",
+        "finance",
+        "security"
+      ]
+    },
+    "locker-color": {
+      "name": "Locker",
+      "category": "security",
+      "tags": [
+        "locker",
+        "color",
+        "3dicons",
+        "finance",
+        "security"
+      ]
+    },
+    "magic-trick-clay": {
+      "name": "Magic Trick",
+      "category": "design",
+      "tags": [
+        "magic",
+        "trick",
+        "clay",
+        "3dicons",
+        "general",
+        "design"
+      ]
+    },
+    "magic-trick-color": {
+      "name": "Magic Trick",
+      "category": "design",
+      "tags": [
+        "magic",
+        "trick",
+        "color",
+        "3dicons",
+        "general",
+        "design"
+      ]
+    },
+    "mail-clay": {
+      "name": "Mail",
+      "category": "communication",
+      "tags": [
+        "mail",
+        "clay",
+        "3dicons",
+        "files",
+        "communication"
+      ]
+    },
+    "mail-color": {
+      "name": "Mail",
+      "category": "communication",
+      "tags": [
+        "mail",
+        "color",
+        "3dicons",
+        "files",
+        "communication"
+      ]
+    },
+    "map-pin-clay": {
+      "name": "Map Pin",
+      "category": "travel",
+      "tags": [
+        "map",
+        "pin",
+        "clay",
+        "3dicons",
+        "communication",
+        "travel"
+      ]
+    },
+    "map-pin-color": {
+      "name": "Map Pin",
+      "category": "travel",
+      "tags": [
+        "map",
+        "pin",
+        "color",
+        "3dicons",
+        "communication",
+        "travel"
+      ]
+    },
+    "medal-clay": {
+      "name": "Medal",
+      "category": "sports",
+      "tags": [
+        "medal",
+        "clay",
+        "3dicons",
+        "people",
+        "sports"
+      ]
+    },
+    "medal-color": {
+      "name": "Medal",
+      "category": "sports",
+      "tags": [
+        "medal",
+        "color",
+        "3dicons",
+        "people",
+        "sports"
+      ]
+    },
+    "megaphone-clay": {
+      "name": "Megaphone",
+      "category": "communication",
+      "tags": [
+        "megaphone",
+        "clay",
+        "3dicons",
+        "media",
+        "communication"
+      ]
+    },
+    "megaphone-color": {
+      "name": "Megaphone",
+      "category": "communication",
+      "tags": [
+        "megaphone",
+        "color",
+        "3dicons",
+        "media",
+        "communication"
+      ]
+    },
+    "mic-clay": {
+      "name": "Mic",
+      "category": "media",
+      "tags": [
+        "mic",
+        "clay",
+        "3dicons",
+        "media"
+      ]
+    },
+    "mic-color": {
+      "name": "Mic",
+      "category": "media",
+      "tags": [
+        "mic",
+        "color",
+        "3dicons",
+        "media"
+      ]
+    },
+    "minecraft-clay": {
+      "name": "Minecraft",
+      "category": "shapes",
+      "tags": [
+        "minecraft",
+        "clay",
+        "3dicons",
+        "general",
+        "shapes"
+      ]
+    },
+    "minecraft-color": {
+      "name": "Minecraft",
+      "category": "shapes",
+      "tags": [
+        "minecraft",
+        "color",
+        "3dicons",
+        "general",
+        "shapes"
+      ]
+    },
+    "mobile-clay": {
+      "name": "Mobile",
+      "category": "devices",
+      "tags": [
+        "mobile",
+        "clay",
+        "3dicons",
+        "media",
+        "devices"
+      ]
+    },
+    "mobile-color": {
+      "name": "Mobile",
+      "category": "devices",
+      "tags": [
+        "mobile",
+        "color",
+        "3dicons",
+        "media",
+        "devices"
+      ]
+    },
+    "money-bag-clay": {
+      "name": "Money Bag",
+      "category": "finance",
+      "tags": [
+        "money",
+        "bag",
+        "clay",
+        "3dicons",
+        "finance"
+      ]
+    },
+    "money-bag-color": {
+      "name": "Money Bag",
+      "category": "finance",
+      "tags": [
+        "money",
+        "bag",
+        "color",
+        "3dicons",
+        "finance"
+      ]
+    },
+    "money-clay": {
+      "name": "Money",
+      "category": "finance",
+      "tags": [
+        "money",
+        "clay",
+        "3dicons",
+        "finance"
+      ]
+    },
+    "money-color": {
+      "name": "Money",
+      "category": "finance",
+      "tags": [
+        "money",
+        "color",
+        "3dicons",
+        "finance"
+      ]
+    },
+    "moon-clay": {
+      "name": "Moon",
+      "category": "weather",
+      "tags": [
+        "moon",
+        "clay",
+        "3dicons",
+        "general",
+        "weather"
+      ]
+    },
+    "moon-color": {
+      "name": "Moon",
+      "category": "weather",
+      "tags": [
+        "moon",
+        "color",
+        "3dicons",
+        "general",
+        "weather"
+      ]
+    },
+    "music-clay": {
+      "name": "Music",
+      "category": "media",
+      "tags": [
+        "music",
+        "clay",
+        "3dicons",
+        "general",
+        "media"
+      ]
+    },
+    "music-color": {
+      "name": "Music",
+      "category": "media",
+      "tags": [
+        "music",
+        "color",
+        "3dicons",
+        "general",
+        "media"
+      ]
+    },
+    "new-folder-clay": {
+      "name": "New Folder",
+      "category": "files",
+      "tags": [
+        "new",
+        "folder",
+        "clay",
+        "3dicons",
+        "general",
+        "files"
+      ]
+    },
+    "new-folder-color": {
+      "name": "New Folder",
+      "category": "files",
+      "tags": [
+        "new",
+        "folder",
+        "color",
+        "3dicons",
+        "general",
+        "files"
+      ]
+    },
+    "next-clay": {
+      "name": "Next",
+      "category": "media",
+      "tags": [
+        "next",
+        "clay",
+        "3dicons",
+        "media"
+      ]
+    },
+    "next-color": {
+      "name": "Next",
+      "category": "media",
+      "tags": [
+        "next",
+        "color",
+        "3dicons",
+        "media"
+      ]
+    },
+    "notebook-clay": {
+      "name": "Notebook",
+      "category": "files",
+      "tags": [
+        "notebook",
+        "clay",
+        "3dicons",
+        "general",
+        "files"
+      ]
+    },
+    "notebook-color": {
+      "name": "Notebook",
+      "category": "files",
+      "tags": [
+        "notebook",
+        "color",
+        "3dicons",
+        "general",
+        "files"
+      ]
+    },
+    "notify-heart-clay": {
+      "name": "Notify Heart",
+      "category": "communication",
+      "tags": [
+        "notify",
+        "heart",
+        "clay",
+        "3dicons",
+        "general",
+        "communication"
+      ]
+    },
+    "notify-heart-color": {
+      "name": "Notify Heart",
+      "category": "communication",
+      "tags": [
+        "notify",
+        "heart",
+        "color",
+        "3dicons",
+        "general",
+        "communication"
+      ]
+    },
+    "paint-brush-clay": {
+      "name": "Paint Brush",
+      "category": "design",
+      "tags": [
+        "paint",
+        "brush",
+        "clay",
+        "3dicons",
+        "design"
+      ]
+    },
+    "paint-brush-color": {
+      "name": "Paint Brush",
+      "category": "design",
+      "tags": [
+        "paint",
+        "brush",
+        "color",
+        "3dicons",
+        "design"
+      ]
+    },
+    "paint-kit-clay": {
+      "name": "Paint Kit",
+      "category": "design",
+      "tags": [
+        "paint",
+        "kit",
+        "clay",
+        "3dicons",
+        "general",
+        "design"
+      ]
+    },
+    "paint-kit-color": {
+      "name": "Paint Kit",
+      "category": "design",
+      "tags": [
+        "paint",
+        "kit",
+        "color",
+        "3dicons",
+        "general",
+        "design"
+      ]
+    },
+    "pause-clay": {
+      "name": "Pause",
+      "category": "media",
+      "tags": [
+        "pause",
+        "clay",
+        "3dicons",
+        "media"
+      ]
+    },
+    "pause-color": {
+      "name": "Pause",
+      "category": "media",
+      "tags": [
+        "pause",
+        "color",
+        "3dicons",
+        "media"
+      ]
+    },
+    "pencil-clay": {
+      "name": "Pencil",
+      "category": "design",
+      "tags": [
+        "pencil",
+        "clay",
+        "3dicons",
+        "general",
+        "design"
+      ]
+    },
+    "pencil-color": {
+      "name": "Pencil",
+      "category": "design",
+      "tags": [
+        "pencil",
+        "color",
+        "3dicons",
+        "general",
+        "design"
+      ]
+    },
+    "phone-end-clay": {
+      "name": "Phone End",
+      "category": "communication",
+      "tags": [
+        "phone",
+        "end",
+        "clay",
+        "3dicons",
+        "communication"
+      ]
+    },
+    "phone-end-color": {
+      "name": "Phone End",
+      "category": "communication",
+      "tags": [
+        "phone",
+        "end",
+        "color",
+        "3dicons",
+        "communication"
+      ]
+    },
+    "phone-incoming-clay": {
+      "name": "Phone Incoming",
+      "category": "communication",
+      "tags": [
+        "phone",
+        "incoming",
+        "clay",
+        "3dicons",
+        "communication"
+      ]
+    },
+    "phone-incoming-color": {
+      "name": "Phone Incoming",
+      "category": "communication",
+      "tags": [
+        "phone",
+        "incoming",
+        "color",
+        "3dicons",
+        "communication"
+      ]
+    },
+    "phone-missing-clay": {
+      "name": "Phone Missing",
+      "category": "communication",
+      "tags": [
+        "phone",
+        "missing",
+        "clay",
+        "3dicons",
+        "communication"
+      ]
+    },
+    "phone-missing-color": {
+      "name": "Phone Missing",
+      "category": "communication",
+      "tags": [
+        "phone",
+        "missing",
+        "color",
+        "3dicons",
+        "communication"
+      ]
+    },
+    "phone-only-clay": {
+      "name": "Phone Only",
+      "category": "communication",
+      "tags": [
+        "phone",
+        "only",
+        "clay",
+        "3dicons",
+        "communication"
+      ]
+    },
+    "phone-only-color": {
+      "name": "Phone Only",
+      "category": "communication",
+      "tags": [
+        "phone",
+        "only",
+        "color",
+        "3dicons",
+        "communication"
+      ]
+    },
+    "phone-outgoing-clay": {
+      "name": "Phone Outgoing",
+      "category": "communication",
+      "tags": [
+        "phone",
+        "outgoing",
+        "clay",
+        "3dicons",
+        "communication"
+      ]
+    },
+    "phone-outgoing-color": {
+      "name": "Phone Outgoing",
+      "category": "communication",
+      "tags": [
+        "phone",
+        "outgoing",
+        "color",
+        "3dicons",
+        "communication"
+      ]
+    },
+    "phone-ringing-clay": {
+      "name": "Phone Ringing",
+      "category": "communication",
+      "tags": [
+        "phone",
+        "ringing",
+        "clay",
+        "3dicons",
+        "communication"
+      ]
+    },
+    "phone-ringing-color": {
+      "name": "Phone Ringing",
+      "category": "communication",
+      "tags": [
+        "phone",
+        "ringing",
+        "color",
+        "3dicons",
+        "communication"
+      ]
+    },
+    "picture-clay": {
+      "name": "Picture",
+      "category": "media",
+      "tags": [
+        "picture",
+        "clay",
+        "3dicons",
+        "general",
+        "media"
+      ]
+    },
+    "picture-color": {
+      "name": "Picture",
+      "category": "media",
+      "tags": [
+        "picture",
+        "color",
+        "3dicons",
+        "general",
+        "media"
+      ]
+    },
+    "pin-clay": {
+      "name": "Pin",
+      "category": "office",
+      "tags": [
+        "pin",
+        "clay",
+        "3dicons",
+        "general",
+        "office"
+      ]
+    },
+    "pin-color": {
+      "name": "Pin",
+      "category": "office",
+      "tags": [
+        "pin",
+        "color",
+        "3dicons",
+        "general",
+        "office"
+      ]
+    },
+    "play-clay": {
+      "name": "Play",
+      "category": "media",
+      "tags": [
+        "play",
+        "clay",
+        "3dicons",
+        "media"
+      ]
+    },
+    "play-color": {
+      "name": "Play",
+      "category": "media",
+      "tags": [
+        "play",
+        "color",
+        "3dicons",
+        "media"
+      ]
+    },
+    "plus-clay": {
+      "name": "Plus",
+      "category": "interface",
+      "tags": [
+        "plus",
+        "clay",
+        "3dicons",
+        "communication",
+        "interface"
+      ]
+    },
+    "plus-color": {
+      "name": "Plus",
+      "category": "interface",
+      "tags": [
+        "plus",
+        "color",
+        "3dicons",
+        "communication",
+        "interface"
+      ]
+    },
+    "pound-clay": {
+      "name": "Pound",
+      "category": "finance",
+      "tags": [
+        "pound",
+        "clay",
+        "3dicons",
+        "finance"
+      ]
+    },
+    "pound-color": {
+      "name": "Pound",
+      "category": "finance",
+      "tags": [
+        "pound",
+        "color",
+        "3dicons",
+        "finance"
+      ]
+    },
+    "puzzle-clay": {
+      "name": "Puzzle",
+      "category": "shapes",
+      "tags": [
+        "puzzle",
+        "clay",
+        "3dicons",
+        "general",
+        "shapes"
+      ]
+    },
+    "puzzle-color": {
+      "name": "Puzzle",
+      "category": "shapes",
+      "tags": [
+        "puzzle",
+        "color",
+        "3dicons",
+        "general",
+        "shapes"
+      ]
+    },
+    "rocket-clay": {
+      "name": "Rocket",
+      "category": "startup",
+      "tags": [
+        "rocket",
+        "clay",
+        "3dicons",
+        "startup"
+      ]
+    },
+    "rocket-color": {
+      "name": "Rocket",
+      "category": "startup",
+      "tags": [
+        "rocket",
+        "color",
+        "3dicons",
+        "startup"
+      ]
+    },
+    "roll-brush-clay": {
+      "name": "Roll Brush",
+      "category": "design",
+      "tags": [
+        "roll",
+        "brush",
+        "clay",
+        "3dicons",
+        "general",
+        "design"
+      ]
+    },
+    "roll-brush-color": {
+      "name": "Roll Brush",
+      "category": "design",
+      "tags": [
+        "roll",
+        "brush",
+        "color",
+        "3dicons",
+        "general",
+        "design"
+      ]
+    },
+    "rupee-clay": {
+      "name": "Rupee",
+      "category": "finance",
+      "tags": [
+        "rupee",
+        "clay",
+        "3dicons",
+        "finance"
+      ]
+    },
+    "rupee-color": {
+      "name": "Rupee",
+      "category": "finance",
+      "tags": [
+        "rupee",
+        "color",
+        "3dicons",
+        "finance"
+      ]
+    },
+    "scissor-clay": {
+      "name": "Scissor",
+      "category": "tools",
+      "tags": [
+        "scissor",
+        "clay",
+        "3dicons",
+        "general",
+        "tools"
+      ]
+    },
+    "scissor-color": {
+      "name": "Scissor",
+      "category": "tools",
+      "tags": [
+        "scissor",
+        "color",
+        "3dicons",
+        "general",
+        "tools"
+      ]
+    },
+    "setting-clay": {
+      "name": "Setting",
+      "category": "interface",
+      "tags": [
+        "setting",
+        "clay",
+        "3dicons",
+        "general",
+        "interface"
+      ]
+    },
+    "setting-color": {
+      "name": "Setting",
+      "category": "interface",
+      "tags": [
+        "setting",
+        "color",
+        "3dicons",
+        "general",
+        "interface"
+      ]
+    },
+    "sheild-clay": {
+      "name": "Shield",
+      "category": "security",
+      "tags": [
+        "shield",
+        "clay",
+        "3dicons",
+        "general",
+        "security"
+      ]
+    },
+    "sheild-color": {
+      "name": "Shield",
+      "category": "security",
+      "tags": [
+        "shield",
+        "color",
+        "3dicons",
+        "general",
+        "security"
+      ]
+    },
+    "sphere-clay": {
+      "name": "Sphere",
+      "category": "shapes",
+      "tags": [
+        "sphere",
+        "clay",
+        "3dicons",
+        "general",
+        "shapes"
+      ]
+    },
+    "sphere-color": {
+      "name": "Sphere",
+      "category": "shapes",
+      "tags": [
+        "sphere",
+        "color",
+        "3dicons",
+        "general",
+        "shapes"
+      ]
+    },
+    "star-clay": {
+      "name": "Star",
+      "category": "shapes",
+      "tags": [
+        "star",
+        "clay",
+        "3dicons",
+        "general",
+        "shapes"
+      ]
+    },
+    "star-color": {
+      "name": "Star",
+      "category": "shapes",
+      "tags": [
+        "star",
+        "color",
+        "3dicons",
+        "general",
+        "shapes"
+      ]
+    },
+    "sun-clay": {
+      "name": "Sun",
+      "category": "weather",
+      "tags": [
+        "sun",
+        "clay",
+        "3dicons",
+        "general",
+        "weather"
+      ]
+    },
+    "sun-color": {
+      "name": "Sun",
+      "category": "weather",
+      "tags": [
+        "sun",
+        "color",
+        "3dicons",
+        "general",
+        "weather"
+      ]
+    },
+    "takeaway-cup-clay": {
+      "name": "Takeaway Cup",
+      "category": "food",
+      "tags": [
+        "takeaway",
+        "cup",
+        "clay",
+        "3dicons",
+        "general",
+        "food"
+      ]
+    },
+    "takeaway-cup-color": {
+      "name": "Takeaway Cup",
+      "category": "food",
+      "tags": [
+        "takeaway",
+        "cup",
+        "color",
+        "3dicons",
+        "general",
+        "food"
+      ]
+    },
+    "target-clay": {
+      "name": "Target",
+      "category": "startup",
+      "tags": [
+        "target",
+        "clay",
+        "3dicons",
+        "startup"
+      ]
+    },
+    "target-color": {
+      "name": "Target",
+      "category": "startup",
+      "tags": [
+        "target",
+        "color",
+        "3dicons",
+        "startup"
+      ]
+    },
+    "tea-cup-clay": {
+      "name": "Tea Cup",
+      "category": "food",
+      "tags": [
+        "tea",
+        "cup",
+        "clay",
+        "3dicons",
+        "general",
+        "food"
+      ]
+    },
+    "tea-cup-color": {
+      "name": "Tea Cup",
+      "category": "food",
+      "tags": [
+        "tea",
+        "cup",
+        "color",
+        "3dicons",
+        "general",
+        "food"
+      ]
+    },
+    "text-clay": {
+      "name": "Text",
+      "category": "typography",
+      "tags": [
+        "text",
+        "clay",
+        "3dicons",
+        "communication",
+        "typography"
+      ]
+    },
+    "text-color": {
+      "name": "Text",
+      "category": "typography",
+      "tags": [
+        "text",
+        "color",
+        "3dicons",
+        "communication",
+        "typography"
+      ]
+    },
+    "thumb-down-clay": {
+      "name": "Thumb Down",
+      "category": "communication",
+      "tags": [
+        "thumb",
+        "down",
+        "clay",
+        "3dicons",
+        "general",
+        "communication"
+      ]
+    },
+    "thumb-down-color": {
+      "name": "Thumb Down",
+      "category": "communication",
+      "tags": [
+        "thumb",
+        "down",
+        "color",
+        "3dicons",
+        "general",
+        "communication"
+      ]
+    },
+    "thumb-up-clay": {
+      "name": "Thumb Up",
+      "category": "communication",
+      "tags": [
+        "thumb",
+        "up",
+        "clay",
+        "3dicons",
+        "general",
+        "communication"
+      ]
+    },
+    "thumb-up-color": {
+      "name": "Thumb Up",
+      "category": "communication",
+      "tags": [
+        "thumb",
+        "up",
+        "color",
+        "3dicons",
+        "general",
+        "communication"
+      ]
+    },
+    "tick-clay": {
+      "name": "Tick",
+      "category": "interface",
+      "tags": [
+        "tick",
+        "clay",
+        "3dicons",
+        "communication",
+        "interface"
+      ]
+    },
+    "tick-color": {
+      "name": "Tick",
+      "category": "interface",
+      "tags": [
+        "tick",
+        "color",
+        "3dicons",
+        "communication",
+        "interface"
+      ]
+    },
+    "toggle-clay": {
+      "name": "Toggle",
+      "category": "interface",
+      "tags": [
+        "toggle",
+        "clay",
+        "3dicons",
+        "general",
+        "interface"
+      ]
+    },
+    "toggle-color": {
+      "name": "Toggle",
+      "category": "interface",
+      "tags": [
+        "toggle",
+        "color",
+        "3dicons",
+        "general",
+        "interface"
+      ]
+    },
+    "tool-clay": {
+      "name": "Tool",
+      "category": "tools",
+      "tags": [
+        "tool",
+        "clay",
+        "3dicons",
+        "general",
+        "tools"
+      ]
+    },
+    "tool-color": {
+      "name": "Tool",
+      "category": "tools",
+      "tags": [
+        "tool",
+        "color",
+        "3dicons",
+        "general",
+        "tools"
+      ]
+    },
+    "trash-can-clay": {
+      "name": "Trash Can",
+      "category": "interface",
+      "tags": [
+        "trash",
+        "can",
+        "clay",
+        "3dicons",
+        "general",
+        "interface"
+      ]
+    },
+    "trash-can-color": {
+      "name": "Trash Can",
+      "category": "interface",
+      "tags": [
+        "trash",
+        "can",
+        "color",
+        "3dicons",
+        "general",
+        "interface"
+      ]
+    },
+    "travel-clay": {
+      "name": "Travel",
+      "category": "travel",
+      "tags": [
+        "travel",
+        "clay",
+        "3dicons",
+        "general"
+      ]
+    },
+    "travel-color": {
+      "name": "Travel",
+      "category": "travel",
+      "tags": [
+        "travel",
+        "color",
+        "3dicons",
+        "general"
+      ]
+    },
+    "trophy-clay": {
+      "name": "Trophy",
+      "category": "sports",
+      "tags": [
+        "trophy",
+        "clay",
+        "3dicons",
+        "startup",
+        "sports"
+      ]
+    },
+    "trophy-color": {
+      "name": "Trophy",
+      "category": "sports",
+      "tags": [
+        "trophy",
+        "color",
+        "3dicons",
+        "startup",
+        "sports"
+      ]
+    },
+    "umbrella-clay": {
+      "name": "Umbrella",
+      "category": "weather",
+      "tags": [
+        "umbrella",
+        "clay",
+        "3dicons",
+        "general",
+        "weather"
+      ]
+    },
+    "umbrella-color": {
+      "name": "Umbrella",
+      "category": "weather",
+      "tags": [
+        "umbrella",
+        "color",
+        "3dicons",
+        "general",
+        "weather"
+      ]
+    },
+    "video-camera-clay": {
+      "name": "Video Camera",
+      "category": "media",
+      "tags": [
+        "video",
+        "camera",
+        "clay",
+        "3dicons",
+        "communication",
+        "media"
+      ]
+    },
+    "video-camera-color": {
+      "name": "Video Camera",
+      "category": "media",
+      "tags": [
+        "video",
+        "camera",
+        "color",
+        "3dicons",
+        "communication",
+        "media"
+      ]
+    },
+    "wallet-clay": {
+      "name": "Wallet",
+      "category": "finance",
+      "tags": [
+        "wallet",
+        "clay",
+        "3dicons",
+        "finance"
+      ]
+    },
+    "wallet-color": {
+      "name": "Wallet",
+      "category": "finance",
+      "tags": [
+        "wallet",
+        "color",
+        "3dicons",
+        "finance"
+      ]
+    },
+    "wifi-clay": {
+      "name": "Wi-Fi",
+      "category": "devices",
+      "tags": [
+        "wifi",
+        "clay",
+        "3dicons",
+        "general",
+        "devices"
+      ]
+    },
+    "wifi-color": {
+      "name": "Wi-Fi",
+      "category": "devices",
+      "tags": [
+        "wifi",
+        "color",
+        "3dicons",
+        "general",
+        "devices"
+      ]
+    },
+    "yuan-clay": {
+      "name": "Yuan",
+      "category": "finance",
+      "tags": [
+        "yuan",
+        "clay",
+        "3dicons",
+        "finance"
+      ]
+    },
+    "yuan-color": {
+      "name": "Yuan",
+      "category": "finance",
+      "tags": [
+        "yuan",
+        "color",
+        "3dicons",
+        "finance"
+      ]
+    },
+    "zoom-clay": {
+      "name": "Zoom",
+      "category": "interface",
+      "tags": [
+        "zoom",
+        "clay",
+        "3dicons",
+        "general",
+        "interface"
+      ]
+    },
+    "zoom-color": {
+      "name": "Zoom",
+      "category": "interface",
+      "tags": [
+        "zoom",
+        "color",
+        "3dicons",
+        "general",
+        "interface"
+      ]
+    }
+  }
+}

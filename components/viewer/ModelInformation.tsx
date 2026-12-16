@@ -67,7 +67,7 @@ export function ModelInformation({ asset, metadata }: ModelInformationProps) {
   return (
     <section
       aria-label="3D model technical metadata"
-      className="rounded-2xl border border-neutral-200/90 bg-white/90 p-4 dark:border-white/10 dark:bg-[#141414]/90"
+      className="glass-panel rounded-2xl border border-neutral-200/90 p-4 shadow-sm dark:border-white/10"
     >
       <div className="mb-3 flex items-center justify-between gap-2 border-b border-neutral-200/70 pb-2.5 dark:border-white/10">
         <h2 className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-neutral-600 dark:text-neutral-300">

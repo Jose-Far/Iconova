@@ -2,18 +2,24 @@ import { Suspense } from "react";
 import type { Metadata } from "next";
 import { Icons2DClient } from "@/components/Icons2DClient";
 import { get2DSets, getAll2DIcons } from "@/lib/icons-2d";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { SITE_KEYWORDS, SITE_NAME, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Browse Free 2D SVG Icons",
-  description: `Search and download open-source 2D SVG icons across 14 curated permissive sets on ${SITE_NAME}. Export SVG or 512px PNG.`,
+  description: `Explore ${SITE_NAME}'s growing 2D icon library across curated permissive sets. Customize colors, copy React TSX/JSX, or export SVG, PNG, and WebP assets.`,
+  keywords: SITE_KEYWORDS,
   alternates: {
     canonical: "/icons-2d",
   },
   openGraph: {
     title: `Browse Free 2D SVG Icons | ${SITE_NAME}`,
-    description: `Search open-source 2D SVG icons across 14 curated permissive sets.`,
+    description: `Explore ${SITE_NAME}'s expanding 2D vector ecosystem across curated permissive icon sets.`,
     url: `${SITE_URL}/icons-2d`,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `Browse Free 2D SVG Icons | ${SITE_NAME}`,
+    description: `Customize and export 2D SVG icons across curated permissive sets on ${SITE_NAME}.`,
   },
 };
 
@@ -36,7 +42,10 @@ export default function Icons2DPage() {
   const sets = get2DSets();
 
   return (
-    <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8">
+    <div
+      data-cursor-theme="emerald"
+      className="mx-auto max-w-7xl px-4 py-10 sm:px-6 sm:py-14 lg:px-8"
+    >
       <div className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
         <div className="max-w-2xl">
           <div className="inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-3 py-1 font-mono text-[11px] font-medium text-neutral-700 dark:border-white/12 dark:bg-[#161616] dark:text-neutral-300">
@@ -48,8 +57,9 @@ export default function Icons2DPage() {
             2D Open-Source SVG Icons
           </h1>
           <p className="mt-2 text-sm leading-relaxed text-neutral-600 sm:text-base dark:text-neutral-400">
-            Search across permissively licensed 2D icon libraries. Copy clean SVG markup,
-            download raw `.svg`, or export a transparent 512px PNG.
+            Search across {SITE_NAME}&apos;s expanding 2D vector ecosystem. Copy clean SVG
+            or React TSX markup, download raw `.svg`, or export transparent PNG and WebP
+            assets.
           </p>
         </div>
       </div>

@@ -1,12 +1,15 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { useScrollReveal } from "@/lib/motion/hooks";
 import { getAttributionHtml, getAttributionText, SITE_NAME } from "@/lib/site";
 import { CopyButton } from "./CopyButton";
 
 type IntegrationTab = "nextjs" | "html" | "attribution";
 
 export function QuickIntegration() {
+  const sectionRef = useRef<HTMLElement>(null);
+  useScrollReveal(sectionRef, { variant: "blur", start: "top 84%" });
   const [tab, setTab] = useState<IntegrationTab>("nextjs");
 
   const codeMap: Record<IntegrationTab, { filename: string; code: string }> = {
@@ -62,6 +65,7 @@ ${getAttributionText()}`,
 
   return (
     <section
+      ref={sectionRef}
       id="quick-integration"
       aria-labelledby="quick-integration-heading"
       className="mx-auto max-w-5xl px-4 py-12 sm:px-6 lg:px-8"

@@ -1,8 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { saveAs } from "file-saver";
 import { Download, Loader2 } from "lucide-react";
+import { EASES, gsap } from "@/lib/motion/gsap-config";
+import { useMagneticButton, useReducedMotion } from "@/lib/motion/hooks";
+import { SITE_NAME } from "@/lib/site";
 import { useToast } from "./Toast";
 
 interface DownloadButtonProps {
@@ -25,6 +28,9 @@ export function DownloadButton({
   name,
 }: DownloadButtonProps) {
   const [downloading, setDownloading] = useState(false);
+  const btnRef = useRef<HTMLButtonElement>(null);
+  const reducedMotion = useReducedMotion();
+  useMagneticButton(btnRef, { strength: 0.25, scale: 1.03 });
   const { showToast } = useToast();
 
   const targetUrl = fileUrl ?? pngUrl ?? "";
@@ -42,7 +48,17 @@ export function DownloadButton({
       }
       const blob = await response.blob();
       saveAs(blob, fileName);
-      showToast(`Downloaded ${fileName} — remember to credit!`, "success");
+      showToast(
+        `Downloaded ${fileName} from ${SITE_NAME} — remember to credit!`,
+        "success",
+      );
+      if (!reducedMotion && btnRef.current) {
+        gsap.fromTo(
+          btnRef.current,
+          { scale: 0.95 },
+          { scale: 1, duration: 0.48, ease: EASES.elasticSubtle },
+        );
+      }
     } catch {
       const link = document.createElement("a");
       link.href = targetUrl;
@@ -63,9 +79,11 @@ export function DownloadButton({
 
   return (
     <button
+      ref={btnRef}
       type="button"
       onClick={handleDownload}
       disabled={downloading || !targetUrl}
+      data-cursor="download"
       className={buttonClasses}
     >
       {downloading ? (

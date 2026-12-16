@@ -11,9 +11,12 @@ import {
   Copy,
   Layers,
   Loader2,
+  Lock,
   Trash2,
   X,
 } from "lucide-react";
+import { checkPackRedistribution, getIconAttributionSnippets } from "@/lib/attribution";
+import { getAllSources } from "@/lib/sources";
 import { getAttributionHtml, getAttributionText, SITE_NAME, SITE_URL } from "@/lib/site";
 import { useToast } from "./Toast";
 import { useTray } from "./TrayProvider";
@@ -28,18 +31,27 @@ export function BatchTray() {
     return null;
   }
 
+  const repackCheck = checkPackRedistribution(trayIcons, getAllSources());
+
   const handleCopyAttribution = async () => {
-    const html = getAttributionHtml();
+    const uniqueSets = new Map<string, string>();
+    for (const icon of trayIcons) {
+      const key = icon.set || "original";
+      if (!uniqueSets.has(key)) {
+        uniqueSets.set(key, getIconAttributionSnippets(icon).html);
+      }
+    }
+    const html = Array.from(uniqueSets.values()).join("\n");
     try {
       await navigator.clipboard.writeText(html);
-      showToast("Copied attribution HTML snippet", "success");
+      showToast("Copied per-set attribution HTML snippets", "success");
     } catch {
       showToast(getAttributionText(), "info");
     }
   };
 
   const handleExportZip = async () => {
-    if (exporting || trayIcons.length === 0) return;
+    if (exporting || trayIcons.length === 0 || !repackCheck.allowed) return;
     setExporting(true);
     try {
       const zip = new JSZip();
@@ -54,23 +66,42 @@ export function BatchTray() {
         }),
       );
 
+      const seenSets = new Set<string>();
+      const perSetLines: string[] = [];
+      for (const icon of trayIcons) {
+        const key = icon.set || "original";
+        if (seenSets.has(key)) continue;
+        seenSets.add(key);
+        perSetLines.push(
+          `- [${key}] ${icon.author ?? SITE_NAME} (${icon.license ?? "Attribution Required"}): ${getIconAttributionSnippets(icon).text}`,
+        );
+      }
+
       const attributionContent = [
         `${SITE_NAME} — Custom Batch Export (${trayIcons.length} Icons)`,
         `Website: ${SITE_URL}`,
         "",
-        "ATTRIBUTION SNIPPETS (required):",
+        "SITE ATTRIBUTION SNIPPETS:",
         `HTML:       ${getAttributionHtml()}`,
         `Plain Text: ${getAttributionText()}`,
         "",
+        "PER-SET SOURCE ATTRIBUTION:",
+        ...perSetLines,
+        "",
         "INCLUDED ICONS:",
-        ...trayIcons.map((icon) => `- ${icon.name} (${icon.slug}.png)`),
+        ...trayIcons.map(
+          (icon) => `- ${icon.name} (${icon.slug}.png) [${icon.set ?? "original"}]`,
+        ),
       ].join("\n");
 
       zip.file("ATTRIBUTION-AND-LICENSE.txt", attributionContent);
 
       const blob = await zip.generateAsync({ type: "blob" });
-      saveAs(blob, `claydrop-tray-${trayIcons.length}-icons.zip`);
-      showToast(`Exported ${trayIcons.length} icons + attribution into ZIP!`, "success");
+      saveAs(blob, `iconova-tray-${trayIcons.length}-icons.zip`);
+      showToast(
+        `Exported ${trayIcons.length} ${SITE_NAME} icons + per-set attribution into ZIP!`,
+        "success",
+      );
     } catch {
       showToast("Failed to export batch ZIP", "info");
     } finally {
@@ -119,15 +150,29 @@ export function BatchTray() {
           <button
             type="button"
             onClick={handleExportZip}
-            disabled={exporting}
-            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-violet-600 to-blue-600 px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:from-violet-500 hover:to-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500 disabled:opacity-60"
+            disabled={exporting || !repackCheck.allowed}
+            title={
+              !repackCheck.allowed
+                ? `ZIP disabled for ${repackCheck.blockedSets.join(", ")}`
+                : undefined
+            }
+            data-cursor="download"
+            className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-violet-600 to-blue-600 px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:from-violet-500 hover:to-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500 disabled:cursor-not-allowed disabled:opacity-60"
           >
-            {exporting ? (
+            {!repackCheck.allowed ? (
+              <Lock className="h-3.5 w-3.5" aria-hidden="true" />
+            ) : exporting ? (
               <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
             ) : (
               <Archive className="h-3.5 w-3.5" aria-hidden="true" />
             )}
-            <span>{exporting ? "Exporting..." : "Export ZIP"}</span>
+            <span>
+              {!repackCheck.allowed
+                ? "ZIP Disabled"
+                : exporting
+                  ? "Exporting..."
+                  : "Export ZIP"}
+            </span>
           </button>
 
           <button

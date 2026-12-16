@@ -221,35 +221,49 @@ function LoadedModelObject({
         position={[4, 6, 4]}
         intensity={config.directionalIntensity}
         castShadow
+        shadow-mapSize-width={1024}
+        shadow-mapSize-height={1024}
+        shadow-bias={-0.0005}
       />
-      <directionalLight position={[-4, 2, -4]} intensity={preset.fillIntensity} />
+      <directionalLight
+        position={[-4, 2.5, -4]}
+        intensity={preset.fillIntensity}
+        color="#e0f2fe"
+      />
+      <pointLight position={[0, -2.2, 2.5]} intensity={0.35} color="#c4b5fd" />
 
       <Environment resolution={128} frames={1}>
         <Lightformer
           form="ring"
-          intensity={1.6}
+          intensity={1.8}
           color="#ffffff"
-          position={[0, 4, 2]}
+          position={[0, 4.5, 2]}
           rotation={[Math.PI / 2, 0, 0]}
-          scale={[6, 6, 1]}
+          scale={[7, 7, 1]}
         />
         <Lightformer
           form="rect"
-          intensity={1.2}
-          color="#c4b5fd"
-          position={[-4, 2, 3]}
-          scale={[4, 4, 1]}
+          intensity={1.3}
+          color="#e0e7ff"
+          position={[-4, 2.2, 3.2]}
+          scale={[4.5, 4.5, 1]}
         />
         <Lightformer
           form="rect"
-          intensity={1.0}
-          color="#93c5fd"
-          position={[4, 1, -3]}
-          scale={[4, 4, 1]}
+          intensity={1.1}
+          color="#bae6fd"
+          position={[4.2, 1.5, -3]}
+          scale={[4.5, 4.5, 1]}
         />
       </Environment>
 
       {loaded && <primitive object={loaded.scene} />}
+
+      {/* Soft product-studio contact shadow plane */}
+      <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -1.24, 0]} receiveShadow>
+        <planeGeometry args={[9, 9]} />
+        <shadowMaterial transparent opacity={0.18} />
+      </mesh>
 
       {config.showGrid && (
         <gridHelper
@@ -263,13 +277,14 @@ function LoadedModelObject({
         ref={controlsRef}
         makeDefault
         enableDamping
-        dampingFactor={0.08}
+        dampingFactor={0.06}
+        rotateSpeed={0.85}
         enablePan
         enableZoom
         minDistance={1.4}
         maxDistance={10}
         autoRotate={config.autoRotate}
-        autoRotateSpeed={1.6}
+        autoRotateSpeed={1.4}
       />
     </>
   );

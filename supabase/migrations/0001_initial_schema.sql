@@ -1,5 +1,5 @@
 -- =============================================================================
--- Ultimate Icon Platform — Initial PostgreSQL / Supabase Schema (Phase 2 Ready)
+-- ICONOVA — Initial PostgreSQL / Supabase Schema (Phase 2 Ready)
 -- Supports hundreds of thousands of 2D/3D icons, multi-format asset files,
 -- full-text search, deduplication via content_hash, RLS, and import tracking.
 -- =============================================================================
@@ -31,7 +31,7 @@ create table if not exists public.categories (
   created_at timestamptz not null default now()
 );
 
--- 3. Collections (e.g., ClayDrop 3D, Heroicons, Lucide, Tabler, 3dicons)
+-- 3. Collections (e.g., ICONOVA 3D, Heroicons, Lucide, Tabler, 3dicons)
 create table if not exists public.collections (
   id uuid primary key default gen_random_uuid(),
   slug text not null unique,

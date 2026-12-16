@@ -47,7 +47,7 @@ export const useBulk2DStore = create<Bulk2DState>()(
       clearAll: () => set({ selected: [] }),
     }),
     {
-      name: "claydrop-bulk-2d-tray",
+      name: "iconova-bulk-2d-tray",
     },
   ),
 );

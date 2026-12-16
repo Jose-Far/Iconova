@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { SearchX } from "lucide-react";
-import { REQUEST_ICON_URL } from "@/lib/site";
+import { REQUEST_ICON_URL, SITE_NAME } from "@/lib/site";
 
 interface EmptyStateProps {
   query?: string;
@@ -14,11 +14,13 @@ export function EmptyState({ query, onReset }: EmptyStateProps) {
         <SearchX className="h-6 w-6" aria-hidden="true" />
       </div>
       <h2 className="mt-4 text-lg font-semibold text-slate-900 dark:text-white">
-        {query ? `No icons found for "${query}"` : "No icons match these filters"}
+        {query
+          ? `No ${SITE_NAME} assets found for "${query}"`
+          : `No ${SITE_NAME} assets match these filters`}
       </h2>
       <p className="mt-1.5 max-w-md text-sm text-slate-600 dark:text-slate-400">
-        Try a broader keyword or clear your category filter. Still missing what you need?
-        Send us a quick request.
+        Try a broader keyword or reset your filters. Still looking for something specific?
+        Request a new asset for our expanding library.
       </p>
       <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
         {onReset && (

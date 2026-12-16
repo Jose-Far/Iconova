@@ -1,10 +1,11 @@
 # Deployment Guide (Vercel + Supabase + Cloudflare R2)
 
 ## 1. Prerequisites
+
 - **Vercel** account connected to your Git repository
 - **Supabase** project (PostgreSQL + Auth)
 - **Cloudflare R2** bucket with a public custom CDN domain (e.g. `https://cdn.yourdomain.com`)
-- *(Optional)* **Railway** worker for bulk repository imports
+- _(Optional)_ **Railway** worker for bulk repository imports
 
 ---
 
@@ -12,21 +13,21 @@
 
 Copy `.env.example` to `.env.local` for local runs. **Never prefix secret keys with `NEXT_PUBLIC_`.**
 
-| Variable | Visibility | Purpose |
-| --- | --- | --- |
-| `NEXT_PUBLIC_SITE_URL` | Public | Canonical site URL for SEO, sitemap, and attribution links |
-| `NEXT_PUBLIC_SITE_NAME` | Public | Brand name (`ClayDrop`) |
-| `NEXT_PUBLIC_CDN_URL` | Public | Public Cloudflare R2 custom CDN base URL |
-| `ASSET_BACKEND` | Server | `local` (Phase 1 JSON) or `supabase` (Phase 2 PostgreSQL) |
-| `NEXT_PUBLIC_SUPABASE_URL` | Public | Supabase project URL (`https://<ref>.supabase.co`) |
-| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Public | Supabase publishable anon key (safe with RLS enabled) |
-| `SUPABASE_SERVICE_ROLE_KEY` | **Secret (Server/Worker)** | Used only by `SupabaseImportMetadataSink` & worker scripts |
-| `R2_ACCOUNT_ID` | **Secret (Server/Worker)** | Cloudflare account ID for S3 API endpoint |
-| `R2_ACCESS_KEY_ID` | **Secret (Server/Worker)** | R2 API token access key |
-| `R2_SECRET_ACCESS_KEY` | **Secret (Server/Worker)** | R2 API token secret key |
-| `R2_BUCKET_NAME` | Server | R2 bucket name (default: `icon-platform-assets`) |
-| `R2_PUBLIC_BASE_URL` | Server | Public R2 CDN base URL returned in `uploadResult.cdnUrl` |
-| `WORKER_SHARED_SECRET` | **Secret (Server/Worker)** | Shared secret for authenticating optional Railway worker webhooks |
+| Variable                        | Visibility                 | Purpose                                                           |
+| ------------------------------- | -------------------------- | ----------------------------------------------------------------- |
+| `NEXT_PUBLIC_SITE_URL`          | Public                     | Canonical site URL for SEO, sitemap, and attribution links        |
+| `NEXT_PUBLIC_SITE_NAME`         | Public                     | Brand name (`ICONOVA`)                                            |
+| `NEXT_PUBLIC_CDN_URL`           | Public                     | Public Cloudflare R2 custom CDN base URL                          |
+| `ASSET_BACKEND`                 | Server                     | `local` (Phase 1 JSON) or `supabase` (Phase 2 PostgreSQL)         |
+| `NEXT_PUBLIC_SUPABASE_URL`      | Public                     | Supabase project URL (`https://<ref>.supabase.co`)                |
+| `NEXT_PUBLIC_SUPABASE_ANON_KEY` | Public                     | Supabase publishable anon key (safe with RLS enabled)             |
+| `SUPABASE_SERVICE_ROLE_KEY`     | **Secret (Server/Worker)** | Used only by `SupabaseImportMetadataSink` & worker scripts        |
+| `R2_ACCOUNT_ID`                 | **Secret (Server/Worker)** | Cloudflare account ID for S3 API endpoint                         |
+| `R2_ACCESS_KEY_ID`              | **Secret (Server/Worker)** | R2 API token access key                                           |
+| `R2_SECRET_ACCESS_KEY`          | **Secret (Server/Worker)** | R2 API token secret key                                           |
+| `R2_BUCKET_NAME`                | Server                     | R2 bucket name (default: `icon-platform-assets`)                  |
+| `R2_PUBLIC_BASE_URL`            | Server                     | Public R2 CDN base URL returned in `uploadResult.cdnUrl`          |
+| `WORKER_SHARED_SECRET`          | **Secret (Server/Worker)** | Shared secret for authenticating optional Railway worker webhooks |
 
 ---
 

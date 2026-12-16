@@ -56,7 +56,7 @@ export function Detail3DStage({
         <div
           role="tablist"
           aria-label="Preview mode"
-          className="inline-flex rounded-2xl border border-neutral-200/90 bg-white/90 p-1 shadow-xs dark:border-white/10 dark:bg-[#141414]"
+          className="glass-panel inline-flex rounded-2xl border border-neutral-200/90 p-1 shadow-xs dark:border-white/10"
         >
           <button
             type="button"

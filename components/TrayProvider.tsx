@@ -4,6 +4,7 @@ import {
   createContext,
   useCallback,
   useContext,
+  useEffect,
   useMemo,
   useState,
   useSyncExternalStore,
@@ -11,7 +12,7 @@ import {
 } from "react";
 import type { IconItem } from "@/lib/icons";
 
-const TRAY_STORAGE_KEY = "claydrop-batch-tray";
+const TRAY_STORAGE_KEY = "iconova-batch-tray";
 const trayListeners = new Set<() => void>();
 
 let cachedRaw: string | null = null;
@@ -95,14 +96,30 @@ export function TrayProvider({
     getServerTraySnapshot,
   );
   const [inspectedIcon, setInspectedIcon] = useState<IconItem | null>(null);
+  const [fullCatalog, setFullCatalog] = useState<IconItem[]>(allIcons);
+
+  useEffect(() => {
+    let active = true;
+    fetch("/icons-search-index.json")
+      .then((res) => (res.ok ? (res.json() as Promise<IconItem[]>) : null))
+      .then((data) => {
+        if (active && Array.isArray(data) && data.length > 0) {
+          setFullCatalog(data);
+        }
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const iconMap = useMemo(() => {
     const map = new Map<string, IconItem>();
-    for (const icon of allIcons) {
+    for (const icon of fullCatalog) {
       map.set(icon.slug, icon);
     }
     return map;
-  }, [allIcons]);
+  }, [fullCatalog]);
 
   const trayIcons = useMemo(
     () =>

@@ -1,9 +1,10 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Image from "next/image";
 import { Archive, Check, Eye, Layers, Sparkles } from "lucide-react";
-import { getIconAltText, type IconItem } from "@/lib/icons";
+import { getIconAltText, type IconItem } from "@/lib/sources";
+import { useScrollReveal } from "@/lib/motion/hooks";
 import { getAttributionHtml, getAttributionText, SITE_NAME } from "@/lib/site";
 import { CopyButton } from "./CopyButton";
 import { useToast } from "./Toast";
@@ -16,6 +17,13 @@ interface BentoShowcaseProps {
 type ExportTab = "attribution" | "react" | "html" | "text";
 
 export function BentoShowcase({ icons }: BentoShowcaseProps) {
+  const sectionRef = useRef<HTMLElement>(null);
+  useScrollReveal(sectionRef, {
+    variant: "scale-lift",
+    staggerSelector: "[data-bento-card]",
+    start: "top 82%",
+  });
+
   const { isInTray, toggleTray, trayIcons, openInspector } = useTray();
   const { showToast } = useToast();
 
@@ -39,30 +47,35 @@ export function BentoShowcase({ icons }: BentoShowcaseProps) {
 
   return (
     <section
+      ref={sectionRef}
       id="bento-showcase"
+      data-cursor-theme="blue"
       aria-labelledby="bento-heading"
       className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8"
     >
       <div className="max-w-2xl">
         <span className="inline-flex items-center gap-1.5 rounded-full border border-neutral-200 bg-white px-3 py-1 font-mono text-[11px] font-medium text-neutral-700 dark:border-white/12 dark:bg-[#161616] dark:text-neutral-300">
           <Sparkles className="h-3 w-3 text-violet-500" aria-hidden="true" />
-          CRAFTED FOR MODERN UI
+          CURATED DESIGN ECOSYSTEM
         </span>
         <h2
           id="bento-heading"
           className="mt-4 text-3xl font-extrabold tracking-tight text-[#121212] sm:text-4xl dark:text-white"
         >
-          Built like a 3D studio, shipped like a library
+          Built like a 3D studio, shipped like a design platform
         </h2>
         <p className="mt-2 text-sm leading-relaxed text-neutral-600 sm:text-base dark:text-neutral-400">
-          Inspect 3D clay renders in real UI contexts, batch-bundle multiple PNGs into a
+          Inspect curated {SITE_NAME} assets in real UI contexts, batch-bundle PNGs into a
           ZIP, and grab your attribution snippet in one click.
         </p>
       </div>
 
       <div className="mt-8 grid grid-cols-1 gap-4 lg:grid-cols-12">
         {/* Card 1: 2000x2000 Clay Anatomy */}
-        <div className="rounded-3xl border border-neutral-200/90 bg-white p-6 shadow-xs lg:col-span-7 dark:border-white/10 dark:bg-[#141414]">
+        <div
+          data-bento-card
+          className="glass-panel rounded-3xl border border-neutral-200/90 p-6 shadow-xs lg:col-span-7 dark:border-white/10"
+        >
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h3 className="text-base font-bold text-[#121212] dark:text-white">
@@ -142,7 +155,10 @@ export function BentoShowcase({ icons }: BentoShowcaseProps) {
         </div>
 
         {/* Card 2: In-UI Context Check */}
-        <div className="rounded-3xl border border-neutral-200/90 bg-white p-6 shadow-xs lg:col-span-5 dark:border-white/10 dark:bg-[#141414]">
+        <div
+          data-bento-card
+          className="glass-panel rounded-3xl border border-neutral-200/90 p-6 shadow-xs lg:col-span-5 dark:border-white/10"
+        >
           <h3 className="text-base font-bold text-[#121212] dark:text-white">
             In-UI Context Check
           </h3>
@@ -206,7 +222,10 @@ export function BentoShowcase({ icons }: BentoShowcaseProps) {
         </div>
 
         {/* Card 3: Batch Tray & ZIP */}
-        <div className="rounded-3xl border border-neutral-200/90 bg-white p-6 shadow-xs lg:col-span-5 dark:border-white/10 dark:bg-[#141414]">
+        <div
+          data-bento-card
+          className="glass-panel rounded-3xl border border-neutral-200/90 p-6 shadow-xs lg:col-span-5 dark:border-white/10"
+        >
           <div className="flex items-center justify-between">
             <div>
               <h3 className="text-base font-bold text-[#121212] dark:text-white">
@@ -273,7 +292,10 @@ export function BentoShowcase({ icons }: BentoShowcaseProps) {
         </div>
 
         {/* Card 4: Drop-in Exports & Attribution */}
-        <div className="rounded-3xl border border-neutral-200/90 bg-white p-6 shadow-xs lg:col-span-7 dark:border-white/10 dark:bg-[#141414]">
+        <div
+          data-bento-card
+          className="glass-panel rounded-3xl border border-neutral-200/90 p-6 shadow-xs lg:col-span-7 dark:border-white/10"
+        >
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div>
               <h3 className="text-base font-bold text-[#121212] dark:text-white">

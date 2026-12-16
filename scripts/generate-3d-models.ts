@@ -403,7 +403,7 @@ function encodeGlb(
   const gltfJson: Record<string, unknown> = {
     asset: {
       version: "2.0",
-      generator: "ClayDrop 3D GLB Generator",
+      generator: "ICONOVA 3D GLB Generator",
     },
     scene: 0,
     scenes: [{ name: "Scene", nodes: [rootNodeIndex] }],
@@ -852,7 +852,7 @@ function main() {
       modelUrl: `/models/${slug}.glb`,
       modelFormat: "glb",
       modelSizeBytes: glb.length,
-      author: "ClayDrop Studio",
+      author: "ICONOVA Studio",
       license: "Attribution Required",
     };
   });

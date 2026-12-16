@@ -58,8 +58,8 @@ function buildSyntheticDataset(count: number): SupabaseSearchRow[] {
       attr: true,
     },
     {
-      slug: "claydrop-3d",
-      name: "ClayDrop 3D",
+      slug: "iconova-3d",
+      name: "ICONOVA 3D",
       dim: "3d" as AssetDimension,
       style: "clay" as AssetStyle,
       formats: ["png", "webp", "glb"] as AssetFormat[],
@@ -258,7 +258,7 @@ describe("SupabaseAssetRepository (100,000 synthetic records)", () => {
       dimension: "3d",
       format: "glb",
       style: "clay",
-      collection: "claydrop-3d",
+      collection: "iconova-3d",
       limit: 20,
     });
 

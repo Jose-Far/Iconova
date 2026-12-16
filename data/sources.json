@@ -1,0 +1,63 @@
+[
+  {
+    "id": "original",
+    "name": "ICONOVA Original",
+    "author": "ICONOVA Studio",
+    "license": "ICONOVA Original License (Attribution Required)",
+    "licenseUrl": "https://iconova.com/license",
+    "repo": "iconova/original",
+    "sourceUrl": "https://iconova.com",
+    "attributionRequired": true,
+    "attributionText": "Icons by ICONOVA - https://iconova.com",
+    "attributionHtml": "<a href=\"https://iconova.com\">Icons by ICONOVA</a>",
+    "repackAllowed": true,
+    "style": "clay",
+    "count": 12,
+    "description": "First-party AI-crafted 3D clay icons and interactive GLB meshes created for ICONOVA. Kept separate from all third-party packs."
+  },
+  {
+    "id": "3dicons",
+    "name": "3dicons (Vijay Verma)",
+    "author": "Vijay Verma",
+    "license": "CC0-1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "repo": "realvjy/3dicons",
+    "sourceUrl": "https://github.com/realvjy/3dicons",
+    "attributionRequired": false,
+    "attributionText": "3dicons by Vijay Verma (https://3dicons.co) — CC0 1.0 Public Domain",
+    "attributionHtml": "<a href=\"https://3dicons.co\">3dicons</a> by Vijay Verma (<a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0 1.0</a>)",
+    "repackAllowed": true,
+    "style": "clay",
+    "count": 240,
+    "description": "Open-source Blender-crafted 3D icons in clay & color finishes. Dedicated to CC0 1.0 public domain and self-hosted on ICONOVA.",
+    "modifiedNote": "Converted to 500×500 WebP previews and self-hosted 1000px transparent PNGs."
+  },
+  {
+    "id": "iconsouk-soft-3d",
+    "name": "Iconsouk Soft 3D",
+    "author": "Novissium",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+    "repo": "Novissium/iconsouk-soft-3d",
+    "sourceUrl": "https://github.com/Novissium/iconsouk-soft-3d",
+    "attributionRequired": true,
+    "attributionText": "Icons: Soft 3D from iconsouk.com – by Novissium (novissium.com) | Licensed under CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) | Files converted from 24×24 SVG and resized to 500×500 WebP / 1000×1000 PNG.",
+    "attributionHtml": "Icons: Soft 3D from <a href=\"https://iconsouk.com\">iconsouk.com</a> – by <a href=\"https://novissium.com\">Novissium</a> (<a href=\"https://novissium.com\">novissium.com</a>) · <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC BY 4.0</a> (Files converted from 24×24 SVG and resized to 500×500 WebP / 1000×1000 PNG.)",
+    "repackAllowed": true,
+    "style": "soft",
+    "count": 2550,
+    "defaultPalette": "cobalt",
+    "palettes": [
+      "cobalt",
+      "cyan",
+      "gold",
+      "holo",
+      "pink",
+      "rosegold",
+      "silver",
+      "violet"
+    ],
+    "description": "2,550 soft, rounded 3D vector icons across 8 curated color palettes. Cobalt default is pre-rasterized to WebP/PNG while all 8 palettes remain live-switchable as SVG + on-demand PNG.",
+    "modifiedNote": "Files converted from 24×24 SVG and resized to 500×500 WebP / 1000×1000 PNG."
+  }
+]

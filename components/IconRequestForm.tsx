@@ -14,7 +14,7 @@ export function IconRequestForm() {
   const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const subject = encodeURIComponent(
-      `[${SITE_NAME} Icon Request] ${iconName.trim() || "New 3D Icon"}`,
+      `[${SITE_NAME} Asset Request] ${iconName.trim() || "New Design Asset"}`,
     );
     const body = encodeURIComponent(
       `Icon Idea: ${iconName}\nSuggested Category: ${category}\nNotes: ${notes || "N/A"}`,
@@ -89,7 +89,7 @@ export function IconRequestForm() {
         className="inline-flex items-center gap-2 rounded-2xl bg-gradient-to-r from-violet-600 to-blue-600 px-5 py-3 text-sm font-semibold text-white shadow-md transition hover:from-violet-500 hover:to-blue-500 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500"
       >
         <Send className="h-4 w-4" aria-hidden="true" />
-        <span>Send Icon Request</span>
+        <span>Submit Request to {SITE_NAME}</span>
       </button>
     </form>
   );

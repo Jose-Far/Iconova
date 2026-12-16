@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Check, Copy } from "lucide-react";
+import { EASES, gsap } from "@/lib/motion/gsap-config";
+import { useMagneticButton, useReducedMotion } from "@/lib/motion/hooks";
 import { useToast } from "./Toast";
 
 interface CopyButtonProps {
@@ -40,6 +42,9 @@ export function CopyButton({
 }: CopyButtonProps) {
   const [copied, setCopied] = useState(false);
   const timerRef = useRef<number | null>(null);
+  const btnRef = useRef<HTMLButtonElement>(null);
+  const reducedMotion = useReducedMotion();
+  useMagneticButton(btnRef, { strength: 0.2, scale: 1.04 });
   const { showToast } = useToast();
 
   useEffect(() => {
@@ -66,6 +71,13 @@ export function CopyButton({
     if (ok) {
       setCopied(true);
       showToast(toastMessage, "success");
+      if (!reducedMotion && btnRef.current) {
+        gsap.fromTo(
+          btnRef.current,
+          { scale: 0.94 },
+          { scale: 1, duration: 0.45, ease: EASES.elasticSubtle },
+        );
+      }
       if (timerRef.current !== null) {
         window.clearTimeout(timerRef.current);
       }
@@ -73,12 +85,14 @@ export function CopyButton({
         setCopied(false);
       }, 2000);
     }
-  }, [showToast, text, toastMessage]);
+  }, [reducedMotion, showToast, text, toastMessage]);
 
   return (
     <button
+      ref={btnRef}
       type="button"
       onClick={handleCopy}
+      data-cursor="button"
       aria-label={copied ? copiedLabel : `${label} attribution snippet`}
       className={`inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-semibold transition focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-violet-500 ${
         copied

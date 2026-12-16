@@ -1,18 +1,24 @@
 import type { Metadata } from "next";
 import { CheckCircle2, Info, XCircle } from "lucide-react";
 import { AttributionBox } from "@/components/AttributionBox";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { SITE_KEYWORDS, SITE_NAME, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "License & Attribution",
-  description: `Plain-language license for ${SITE_NAME} 3D icons. Free for personal and commercial projects with visible attribution.`,
+  description: `Plain-language license for ${SITE_NAME} 3D and 2D design assets. Free for personal and commercial projects with visible attribution.`,
+  keywords: SITE_KEYWORDS,
   alternates: {
     canonical: "/license",
   },
   openGraph: {
     title: `License & Attribution | ${SITE_NAME}`,
-    description: `Free for personal and commercial use with simple attribution.`,
+    description: `Free for personal and commercial use with simple ${SITE_NAME} attribution.`,
     url: `${SITE_URL}/license`,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `License & Attribution | ${SITE_NAME}`,
+    description: `Free for personal and commercial use with simple ${SITE_NAME} attribution.`,
   },
 };
 
@@ -23,8 +29,8 @@ export default function LicensePage() {
         Simple, Creator-Friendly License
       </h1>
       <p className="mt-3 text-base leading-relaxed text-slate-600 dark:text-slate-300">
-        Every 3D icon on {SITE_NAME} is free for personal and commercial use as long as
-        you include a visible attribution link.
+        Curated 3D and creative assets on {SITE_NAME} are free for personal and commercial
+        projects when you include a visible attribution link.
       </p>
 
       <div className="mt-10 grid grid-cols-1 gap-6 md:grid-cols-3">

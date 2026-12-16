@@ -1,6 +1,6 @@
 # Production Deployment Guide
 
-This guide documents how to deploy **ClayDrop** (`Next.js 16.5.1` App Router, TypeScript, Tailwind CSS, interactive Three.js 3D viewer, 2D SVG Studio, and scalable Supabase + Cloudflare R2 adapters) safely across **Stage A (Immediate Launch)** and **Stage B (Large-Scale Production)**.
+This guide documents how to deploy **ICONOVA** (`Next.js 16.5.1` App Router, TypeScript, Tailwind CSS, interactive Three.js 3D viewer, 2D SVG Studio, and scalable Supabase + Cloudflare R2 adapters) safely across **Stage A (Immediate Launch)** and **Stage B (Large-Scale Production)**.
 
 ---
 
@@ -53,7 +53,7 @@ All variables are validated in `lib/env.ts` and templated in `.env.example`. Nev
 | Variable                        | Scope       | Stage                        | Purpose                                                                                       |
 | :------------------------------ | :---------- | :--------------------------- | :-------------------------------------------------------------------------------------------- |
 | `NEXT_PUBLIC_SITE_URL`          | Public      | A & B                        | Canonical URL for SEO metadata, `sitemap.xml`, and attribution snippets                       |
-| `NEXT_PUBLIC_SITE_NAME`         | Public      | A & B                        | Display brand name (default: `ClayDrop`)                                                      |
+| `NEXT_PUBLIC_SITE_NAME`         | Public      | A & B                        | Display brand name (default: `ICONOVA`)                                                       |
 | `ASSET_BACKEND`                 | Server      | A (`local`) / B (`supabase`) | Selects local JSON catalog vs. Supabase PostgreSQL repository                                 |
 | `NEXT_PUBLIC_CDN_URL`           | Public      | B                            | Public CDN origin serving `/previews`, `/models`, `/icons-2d`, e.g. `https://cdn.example.com` |
 | `NEXT_PUBLIC_SUPABASE_URL`      | Public      | B                            | Supabase project API URL                                                                      |
@@ -78,7 +78,7 @@ All variables are validated in `lib/env.ts` and templated in `.env.example`. Nev
 3. **Configure Vercel Environment Variables**:
    ```env
    NEXT_PUBLIC_SITE_URL=https://your-project.vercel.app
-   NEXT_PUBLIC_SITE_NAME=ClayDrop
+   NEXT_PUBLIC_SITE_NAME=ICONOVA
    ASSET_BACKEND=local
    ```
 4. **Deploy** and run the smoke tests in Section 7.

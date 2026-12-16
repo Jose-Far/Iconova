@@ -2,7 +2,15 @@
 
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useRef, useState } from "react";
-import { AlertTriangle, Box, Download, Loader2, RefreshCw } from "lucide-react";
+import {
+  AlertTriangle,
+  Box,
+  Download,
+  Loader2,
+  Maximize2,
+  Minimize2,
+  RefreshCw,
+} from "lucide-react";
 import { isPreviewableFormat } from "@/lib/viewer/model-loader";
 import {
   DEFAULT_VIEWER_CONFIG,
@@ -22,7 +30,7 @@ const ViewerCanvas = dynamic(() => import("./ViewerCanvas"), {
   loading: () => (
     <div className="flex h-full w-full flex-col items-center justify-center gap-2 text-xs text-neutral-500 dark:text-neutral-400">
       <Loader2 className="h-6 w-6 animate-spin text-violet-500" aria-hidden="true" />
-      <span>Initializing WebGL 3D studio...</span>
+      <span>Initializing ICONOVA 3D Studio...</span>
     </div>
   ),
 });
@@ -128,11 +136,15 @@ export function ModelViewer({ modelUrl, asset, className }: ModelViewerProps) {
   return (
     <div
       ref={containerRef}
+      data-cursor-theme="cyan"
       className={`flex flex-col gap-4 ${
         isFullscreen ? "bg-neutral-950 p-4" : ""
       } ${className ?? ""}`}
     >
-      <div className="relative flex h-[380px] w-full items-center justify-center overflow-hidden rounded-3xl border border-neutral-200/90 bg-[radial-gradient(circle_at_50%_35%,rgba(139,92,246,0.18),rgba(59,130,246,0.06)_58%,transparent_85%)] bg-neutral-100/80 shadow-sm sm:h-[440px] dark:border-white/10 dark:bg-[radial-gradient(circle_at_50%_35%,rgba(139,92,246,0.26),rgba(59,130,246,0.09)_58%,rgba(13,13,13,0.85)_92%)] dark:bg-[#0E0E0E]">
+      <div
+        data-cursor="viewer"
+        className="relative flex h-[400px] w-full items-center justify-center overflow-hidden rounded-3xl border border-neutral-200/90 bg-[radial-gradient(circle_at_50%_35%,rgba(139,92,246,0.18),rgba(59,130,246,0.06)_58%,transparent_85%)] bg-neutral-100/80 shadow-[0_24px_60px_-20px_rgba(124,58,237,0.22)] sm:h-[480px] dark:border-white/12 dark:bg-[radial-gradient(circle_at_50%_35%,rgba(139,92,246,0.26),rgba(59,130,246,0.09)_58%,rgba(10,10,16,0.92)_92%)] dark:bg-[#0B0B12] dark:shadow-[0_28px_70px_-20px_rgba(0,0,0,0.85)]"
+      >
         {previewable && status !== "error" ? (
           <>
             <ViewerCanvas
@@ -163,9 +175,22 @@ export function ModelViewer({ modelUrl, asset, className }: ModelViewerProps) {
               </div>
             )}
 
+            <button
+              type="button"
+              onClick={handleToggleFullscreen}
+              aria-label={isFullscreen ? "Exit fullscreen" : "Enter fullscreen"}
+              className="absolute top-3 right-3 z-10 inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-neutral-950/70 text-neutral-100 backdrop-blur-md transition hover:border-violet-400/60 hover:bg-neutral-900"
+            >
+              {isFullscreen ? (
+                <Minimize2 className="h-4 w-4" aria-hidden="true" />
+              ) : (
+                <Maximize2 className="h-4 w-4" aria-hidden="true" />
+              )}
+            </button>
+
             <div className="pointer-events-none absolute bottom-3 left-3 z-10 flex flex-wrap items-center gap-1.5">
-              <span className="inline-flex items-center gap-1 rounded-full border border-white/15 bg-neutral-950/75 px-2.5 py-1 text-[11px] font-medium text-neutral-100 backdrop-blur-md">
-                <Box className="h-3 w-3 text-violet-400" aria-hidden="true" />
+              <span className="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-neutral-950/75 px-3 py-1 text-[11px] font-medium text-neutral-100 backdrop-blur-md">
+                <Box className="h-3 w-3 text-cyan-400" aria-hidden="true" />
                 Drag to orbit · Scroll to zoom · Right-drag to pan
               </span>
             </div>
@@ -213,7 +238,7 @@ export function ModelViewer({ modelUrl, asset, className }: ModelViewerProps) {
       <div
         role="tablist"
         aria-label="3D viewer studio panels"
-        className="grid grid-cols-4 gap-1 rounded-2xl border border-neutral-200/90 bg-neutral-100/80 p-1 dark:border-white/10 dark:bg-[#141414]"
+        className="glass-panel grid grid-cols-4 gap-1 rounded-2xl border border-neutral-200/90 p-1 shadow-xs dark:border-white/10"
       >
         {(
           [

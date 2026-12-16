@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { z } from "zod";
 import { evaluateLicensePolicy } from "@/lib/importers/license-policy";
+import { SITE_URL } from "@/lib/site";
 import { svgToRasterBuffer } from "@/lib/studio/raster-export";
 import { SvgValidationError } from "@/lib/studio/svg-editor";
 
@@ -39,7 +40,7 @@ export async function POST(request: NextRequest) {
     const check = evaluateLicensePolicy({
       licenseIdentifier: parsed.data.license,
       collectionName: parsed.data.slug,
-      repoUrl: parsed.data.sourceUrl ?? "https://claydrop.com",
+      repoUrl: parsed.data.sourceUrl ?? SITE_URL,
     });
     if (!check.allowed) {
       return NextResponse.json(

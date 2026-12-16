@@ -47,13 +47,13 @@ describe("R2StorageAdapter", () => {
     expect(downloaded?.body.toString("utf8")).toBe(VALID_SVG.toString("utf8"));
 
     const glbRes = await r2.uploadAsset({
-      key: r2.buildAssetKey("claydrop-3d", "rocket", "glb"),
+      key: r2.buildAssetKey("iconova-3d", "rocket", "glb"),
       body: VALID_GLB,
       format: "glb",
       metadata: { slug: "rocket", license: "CC-BY-4.0" },
     });
     expect(glbRes.contentType).toBe("model/gltf-binary");
-    expect(glbRes.cdnUrl).toBe("https://cdn.example.com/assets/claydrop-3d/rocket.glb");
+    expect(glbRes.cdnUrl).toBe("https://cdn.example.com/assets/iconova-3d/rocket.glb");
   });
 
   it("detects duplicate uploads by SHA-256 checksum and skips re-uploading", async () => {

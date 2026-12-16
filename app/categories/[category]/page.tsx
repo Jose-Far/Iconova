@@ -7,7 +7,7 @@ import { AttributionBox } from "@/components/AttributionBox";
 import { DownloadPackButton } from "@/components/DownloadPackButton";
 import { IconGrid } from "@/components/IconGrid";
 import { getCategories, getCategoryBySlug, getIconsByCategory } from "@/lib/icons";
-import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { SITE_KEYWORDS, SITE_NAME, SITE_URL } from "@/lib/site";
 
 interface CategoryPageProps {
   params: Promise<{ category: string }>;
@@ -25,12 +25,13 @@ export async function generateMetadata({ params }: CategoryPageProps): Promise<M
     return { title: "Category Not Found" };
   }
 
-  const title = `Free 3D ${info.name} Icons (PNG Pack) | ${SITE_NAME}`;
+  const title = `Free 3D ${info.name} Icons (PNG & GLB Pack) | ${SITE_NAME}`;
   return {
     title: {
       absolute: title,
     },
     description: info.description,
+    keywords: [...SITE_KEYWORDS, `${info.name} icons`, `3D ${info.slug} icons`],
     alternates: {
       canonical: `/categories/${info.slug}`,
     },
@@ -83,7 +84,7 @@ async function CategoryContent({ params }: CategoryPageProps) {
 
         <DownloadPackButton
           icons={icons}
-          packFileName={`claydrop-${info.slug}-pack`}
+          packFileName={`iconova-${info.slug}-pack`}
           label={`Download ${info.name} Pack (ZIP)`}
         />
       </div>

@@ -1,9 +1,10 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowDownAZ, ArrowRight, Clock } from "lucide-react";
 import type { IconItem } from "@/lib/icons";
+import { useScrollReveal } from "@/lib/motion/hooks";
 import { createIconSearch, searchIcons } from "@/lib/search";
 import type { CategoryInfo } from "@/lib/site";
 import { AttributionBox } from "./AttributionBox";
@@ -21,6 +22,9 @@ interface HomeCatalogProps {
 }
 
 export function HomeCatalog({ icons, categories }: HomeCatalogProps) {
+  const sectionRef = useRef<HTMLElement>(null);
+  useScrollReveal(sectionRef, { variant: "rise", start: "top 85%" });
+
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState("all");
   const [sortBy, setSortBy] = useState<SortOption>("newest");
@@ -50,7 +54,9 @@ export function HomeCatalog({ icons, categories }: HomeCatalogProps) {
 
   return (
     <section
+      ref={sectionRef}
       id="icon-catalog"
+      data-cursor-theme="violet"
       aria-labelledby="catalog-heading"
       className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8"
     >
@@ -61,10 +67,10 @@ export function HomeCatalog({ icons, categories }: HomeCatalogProps) {
               id="catalog-heading"
               className="text-2xl font-extrabold tracking-tight text-[#121212] sm:text-3xl dark:text-white"
             >
-              Icon Catalog
+              Curated Design Assets
             </h2>
             <span className="rounded-full border border-neutral-200 bg-white px-2.5 py-0.5 font-mono text-[11px] font-medium text-neutral-600 dark:border-white/12 dark:bg-[#161616] dark:text-neutral-300">
-              FREE · ATTRIBUTION
+              GROWING COLLECTION
             </span>
           </div>
           <p className="mt-1.5 text-sm text-neutral-600 dark:text-neutral-400">
@@ -80,7 +86,7 @@ export function HomeCatalog({ icons, categories }: HomeCatalogProps) {
           <SearchBar
             value={query}
             onChange={setQuery}
-            placeholder={`Search ${icons.length} 3D icons...`}
+            placeholder="Search curated 3D assets by name, tag, or category..."
           />
 
           <div className="relative">
@@ -145,17 +151,17 @@ export function HomeCatalog({ icons, categories }: HomeCatalogProps) {
         <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
           <div>
             <h3 className="text-lg font-bold text-[#121212] dark:text-white">
-              Download the Full 3D Icon Pack
+              Download the Curated 3D Asset Pack
             </h3>
             <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-400">
-              Bundle all {icons.length} transparent 2000×2000 PNGs into a single ZIP
-              archive.
+              Bundle transparent PNGs from our growing collection into a single
+              ZIP archive with attribution included.
             </p>
           </div>
           <DownloadPackButton
             icons={icons}
-            packFileName="claydrop-full-pack"
-            label={`Download Full Pack (${icons.length} PNGs ZIP)`}
+            packFileName="iconova-3d-collection-pack"
+            label="Download Collection (ZIP)"
           />
         </div>
         <div className="mt-5">

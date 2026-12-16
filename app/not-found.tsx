@@ -8,10 +8,11 @@ export default function NotFound() {
         404 — Page Not Found
       </span>
       <h1 className="mt-5 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
-        This 3D icon wandered off the shelf
+        This asset wandered off the shelf
       </h1>
       <p className="mt-3 text-base text-slate-600 dark:text-slate-400">
-        The page or icon you are looking for does not exist or may have been moved.
+        The ICONOVA page or design asset you are looking for does not exist or may have
+        been moved.
       </p>
       <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
         <Link

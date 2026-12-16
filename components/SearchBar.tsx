@@ -13,7 +13,7 @@ interface SearchBarProps {
 export function SearchBar({
   value,
   onChange,
-  placeholder = "Search 3D icons by name, tag, or category...",
+  placeholder = "Search ICONOVA assets by name, tag, or category...",
   enableShortcut = true,
 }: SearchBarProps) {
   const inputRef = useRef<HTMLInputElement | null>(null);
@@ -21,7 +21,11 @@ export function SearchBar({
   useEffect(() => {
     if (!enableShortcut) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+      if (
+        event.key === "/" &&
+        !(event.target instanceof HTMLInputElement) &&
+        !(event.target instanceof HTMLTextAreaElement)
+      ) {
         event.preventDefault();
         inputRef.current?.focus();
       }
@@ -31,7 +35,7 @@ export function SearchBar({
   }, [enableShortcut]);
 
   return (
-    <div className="relative flex-1">
+    <div className="relative flex-1" data-cursor="search" data-cursor-theme="violet">
       <Search
         className="pointer-events-none absolute top-1/2 left-4 h-4 w-4 -translate-y-1/2 text-neutral-400"
         aria-hidden="true"
@@ -57,7 +61,7 @@ export function SearchBar({
         </button>
       ) : (
         <kbd className="pointer-events-none absolute top-1/2 right-3.5 -translate-y-1/2 rounded-lg border border-neutral-200 bg-neutral-100 px-2 py-0.5 font-mono text-[11px] font-medium text-neutral-500 dark:border-white/12 dark:bg-white/10 dark:text-neutral-400">
-          ⌘K
+          /
         </kbd>
       )}
     </div>

@@ -200,7 +200,7 @@ export async function generateBulkExportArchive(
     onProgress?.(icons.length, icons.length);
     return {
       buffer: jsonBuffer,
-      fileName: `claydrop-2d-metadata-${icons.length}.json`,
+      fileName: `iconova-2d-metadata-${icons.length}.json`,
       mimeType: "application/json; charset=utf-8",
       total: icons.length,
     };
@@ -250,7 +250,7 @@ export async function generateBulkExportArchive(
 
   return {
     buffer,
-    fileName: `claydrop-2d-${request.format}-${icons.length}-icons.zip`,
+    fileName: `iconova-2d-${request.format}-${icons.length}-icons.zip`,
     mimeType: "application/zip",
     total: icons.length,
   };
@@ -273,8 +273,8 @@ export async function startBulkExportJob(
     total: icons.length,
     processed: 0,
     fileName: isJson
-      ? `claydrop-2d-metadata-${icons.length}.json`
-      : `claydrop-2d-${request.format}-${icons.length}-icons.zip`,
+      ? `iconova-2d-metadata-${icons.length}.json`
+      : `iconova-2d-${request.format}-${icons.length}-icons.zip`,
     mimeType: isJson ? "application/json; charset=utf-8" : "application/zip",
     createdAt: new Date().toISOString(),
   };

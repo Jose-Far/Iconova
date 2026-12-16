@@ -4,8 +4,9 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, Bell, Check, Plus, RotateCcw, Sparkles, X } from "lucide-react";
-import { getIconAltText } from "@/lib/icons";
-import { CATEGORIES, getAttributionHtml, SITE_NAME, SITE_URL } from "@/lib/site";
+import { getIconAttributionSnippets } from "@/lib/attribution";
+import { getIconAltText } from "@/lib/sources";
+import { getCategoryMetadata, SITE_NAME, SITE_URL } from "@/lib/site";
 import { AttributionBox } from "./AttributionBox";
 import { CopyButton } from "./CopyButton";
 import { DownloadButton } from "./DownloadButton";
@@ -41,7 +42,11 @@ export function IconInspectorModal() {
   }
 
   const inTray = isInTray(inspectedIcon.slug);
-  const categoryName = CATEGORIES[inspectedIcon.category]?.name ?? inspectedIcon.category;
+  const categoryName = getCategoryMetadata(inspectedIcon.category).name;
+  const attributionSnippets = getIconAttributionSnippets(
+    inspectedIcon,
+    `/icons/${inspectedIcon.slug}`,
+  );
 
   const reactSnippet = `import Image from "next/image";
 
@@ -50,22 +55,22 @@ export function ${inspectedIcon.name.replace(/[^a-zA-Z0-9]/g, "")}Icon() {
     <>
       <Image
         src="${inspectedIcon.png}"
-        alt="${getIconAltText(inspectedIcon.name)}"
+        alt="${getIconAltText(inspectedIcon.name, inspectedIcon.style)}"
         width={128}
         height={128}
       />
-      {/* Credit: ${getAttributionHtml()} */}
+      {/* Credit: ${attributionSnippets.text} */}
     </>
   );
 }`;
 
   const htmlSnippet = `<img
   src="${SITE_URL}${inspectedIcon.png}"
-  alt="${getIconAltText(inspectedIcon.name)}"
+  alt="${getIconAltText(inspectedIcon.name, inspectedIcon.style)}"
   width="128"
   height="128"
 />
-${getAttributionHtml()}`;
+${attributionSnippets.html}`;
 
   const stageBgClass: Record<BackdropMode, string> = {
     glow: "bg-dot-matrix bg-[radial-gradient(circle_at_50%_40%,rgba(139,92,246,0.22),rgba(59,130,246,0.08)_55%,transparent_85%)] bg-neutral-100 dark:bg-[#111111]",
@@ -284,7 +289,10 @@ ${getAttributionHtml()}`;
                   <p className="text-sm leading-relaxed text-neutral-600 dark:text-neutral-300">
                     {inspectedIcon.description}
                   </p>
-                  <AttributionBox title="Copy Attribution Snippet (Required)" />
+                  <AttributionBox
+                    subject={inspectedIcon}
+                    pagePath={`/icons/${inspectedIcon.slug}`}
+                  />
                 </>
               )}
 

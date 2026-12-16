@@ -11,10 +11,14 @@ const remotePatterns: NonNullable<NextConfig["images"]>["remotePatterns"] = [
   },
 ];
 
-const cdnUrl = process.env.NEXT_PUBLIC_CDN_URL;
-if (cdnUrl) {
+const cdnCandidates = [
+  process.env.NEXT_PUBLIC_ASSET_BASE_URL,
+  process.env.NEXT_PUBLIC_CDN_URL,
+].filter((v): v is string => Boolean(v));
+
+for (const candidate of cdnCandidates) {
   try {
-    const parsed = new URL(cdnUrl);
+    const parsed = new URL(candidate);
     if (parsed.protocol === "https:" || parsed.protocol === "http:") {
       remotePatterns.push({
         protocol: parsed.protocol.replace(":", "") as "https" | "http",
@@ -22,7 +26,7 @@ if (cdnUrl) {
       });
     }
   } catch {
-    // Ignore malformed NEXT_PUBLIC_CDN_URL during config evaluation
+    // Ignore malformed base URL during config evaluation
   }
 }
 

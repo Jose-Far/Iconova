@@ -2,18 +2,24 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Mail, Sparkles } from "lucide-react";
 import { IconRequestForm } from "@/components/IconRequestForm";
-import { CONTACT_EMAIL, SITE_NAME, SITE_URL } from "@/lib/site";
+import { CONTACT_EMAIL, SITE_KEYWORDS, SITE_NAME, SITE_URL } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: `About ${SITE_NAME}`,
-  description: `The story behind ${SITE_NAME}, how to get in touch, and how to request new free 3D clay icons.`,
+  description: `Learn about ${SITE_NAME}—a modern design resource platform offering curated 3D clay icons, 2D vector icons, and creative assets for teams and creators.`,
+  keywords: SITE_KEYWORDS,
   alternates: {
     canonical: "/about",
   },
   openGraph: {
     title: `About ${SITE_NAME}`,
-    description: `Learn about ${SITE_NAME} and request new 3D clay icons.`,
+    description: `Learn about ${SITE_NAME}'s growing library of 3D and 2D design resources and request new icons.`,
     url: `${SITE_URL}/about`,
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `About ${SITE_NAME}`,
+    description: `Learn about ${SITE_NAME}'s growing library of 3D and 2D design resources.`,
   },
 };
 
@@ -22,23 +28,24 @@ export default function AboutPage() {
     <div className="mx-auto max-w-4xl px-4 py-12 sm:px-6 sm:py-16 lg:px-8">
       <div className="inline-flex items-center gap-2 rounded-full border border-violet-500/25 bg-violet-500/10 px-3.5 py-1 text-xs font-semibold text-violet-700 dark:text-violet-300">
         <Sparkles className="h-3.5 w-3.5" aria-hidden="true" />
-        <span>About the Library</span>
+        <span>About {SITE_NAME}</span>
       </div>
 
       <h1 className="mt-4 text-3xl font-extrabold tracking-tight text-slate-900 sm:text-4xl dark:text-white">
-        Soft 3D Clay Icons Built for Indie Makers &amp; Product Teams
+        A Modern Design Resource Platform Built for Builders &amp; Creators
       </h1>
 
       <div className="mt-6 space-y-4 text-base leading-relaxed text-slate-600 dark:text-slate-300">
         <p>
-          {SITE_NAME} started with a simple frustration: finding cohesive, high-resolution
-          3D clay icons for product launches and side projects usually meant buying
-          expensive bundles or mixing mismatched styles.
+          {SITE_NAME} is a modern design resource platform offering premium-quality 3D and
+          2D icons, creative assets, and future-ready design resources for developers,
+          startups, designers, and creators.
         </p>
         <p>
-          Every icon in this library is rendered at 2000×2000 pixels on a clean
-          transparent canvas with lightweight WebP previews so your pages stay fast. Our
-          attribution model keeps every pack completely free for personal and commercial
+          Every 3D asset in our expanding library is rendered at 2000×2000 pixels on a
+          clean transparent canvas alongside interactive GLB meshes and lightweight WebP
+          previews, paired with thousands of customizable 2D SVG icons. Our simple
+          attribution model keeps our curated assets free for personal and commercial
           work—just add a credit link back to{" "}
           <Link
             href="/license"
@@ -55,8 +62,8 @@ export default function AboutPage() {
           Contact &amp; Partnerships
         </h2>
         <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
-          Questions about licensing, custom 3D icon commissions, or feedback? Reach out
-          anytime.
+          Questions about licensing, custom 3D icon packs, partnerships, or feedback?
+          Reach out anytime.
         </p>
         <a
           href={`mailto:${CONTACT_EMAIL}`}
@@ -76,11 +83,11 @@ export default function AboutPage() {
           id="request-icon-heading"
           className="text-xl font-bold text-slate-900 dark:text-white"
         >
-          Request a 3D Icon
+          Request a Design Asset
         </h2>
         <p className="mt-1.5 text-sm text-slate-600 dark:text-slate-400">
-          Missing a symbol for your startup, dashboard, or deck? Suggest our next drop
-          below.
+          Missing an icon or visual asset for your startup, app, or deck? Suggest our next
+          release below.
         </p>
         <IconRequestForm />
       </section>

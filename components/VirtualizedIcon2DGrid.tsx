@@ -146,6 +146,9 @@ export function VirtualizedIcon2DGrid({ icons }: VirtualizedIcon2DGridProps) {
           return (
             <div
               key={icon.slug}
+              data-cursor="card"
+              data-cursor-theme="emerald"
+              data-cursor-fragment={icon.svgPath}
               style={{ height: ROW_HEIGHT }}
               className={`group relative flex flex-col justify-between rounded-2xl border bg-white p-3 transition hover:shadow-md dark:bg-[#141414] ${
                 isSelected
@@ -155,6 +158,7 @@ export function VirtualizedIcon2DGrid({ icons }: VirtualizedIcon2DGridProps) {
             >
               <button
                 type="button"
+                data-cursor="button"
                 onClick={(e) => handleToggleSelect(e, icon)}
                 aria-label={isSelected ? `Deselect ${icon.name}` : `Select ${icon.name}`}
                 title={isSelected ? "Selected for bulk export" : "Select for bulk export"}
@@ -173,6 +177,7 @@ export function VirtualizedIcon2DGrid({ icons }: VirtualizedIcon2DGridProps) {
 
               <button
                 type="button"
+                data-cursor="button"
                 onClick={(e) => handleQuickCopySvg(e, icon)}
                 aria-label={`Copy ${icon.name} SVG`}
                 title="Copy SVG"
@@ -203,7 +208,10 @@ export function VirtualizedIcon2DGrid({ icons }: VirtualizedIcon2DGridProps) {
                 </div>
 
                 <div className="w-full text-center">
-                  <p className="truncate text-xs font-semibold text-[#121212] group-hover:text-violet-600 dark:text-neutral-100 dark:group-hover:text-violet-300">
+                  <p
+                    title={icon.name}
+                    className="truncate text-xs font-semibold text-[#121212] group-hover:text-violet-600 dark:text-neutral-100 dark:group-hover:text-violet-300"
+                  >
                     {icon.name}
                   </p>
                   <p className="truncate font-mono text-[10px] text-neutral-500 dark:text-neutral-400">

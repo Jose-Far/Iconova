@@ -1,5 +1,5 @@
 {
-  "name": "claydrop",
+  "name": "iconova",
   "version": "0.1.0",
   "private": true,
   "scripts": {
@@ -9,6 +9,7 @@
     "lint": "eslint",
     "test": "vitest run",
     "build:2d": "node scripts/build-2d-icons.ts",
+    "ingest": "tsx scripts/ingest.ts",
     "worker:import": "tsx scripts/import-worker.ts",
     "verify:phase2": "tsx scripts/verify-phase2.ts",
     "validate:live": "tsx scripts/validate-live-infra.ts"
@@ -23,13 +24,17 @@
     "@vercel/analytics": "^2.0.1",
     "clsx": "^2.1.1",
     "file-saver": "^2.0.5",
+    "framer-motion": "^15.0.2",
     "fuse.js": "^7.5.0",
+    "gsap": "^3.15.1",
     "jszip": "^3.10.2",
     "lucide-react": "^1.90.0",
     "next": "16.5.1",
+    "next-themes": "^0.4.6",
     "react": "19.3.1",
     "react-dom": "19.3.1",
     "sharp": "^0.35.6",
+    "sonner": "^2.0.8",
     "tailwind-merge": "^3.7.3",
     "three": "^0.187.0",
     "zod": "^4.6.7",

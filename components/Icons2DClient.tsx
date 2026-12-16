@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ArrowDownAZ, Clock, History, Loader2, Sparkles } from "lucide-react";
@@ -11,6 +11,8 @@ import type { AssetSortOption, PaginatedAssetsResult } from "@/lib/types/assets"
 import { Bulk2DTray } from "./Bulk2DTray";
 import { SearchBar } from "./SearchBar";
 import { VirtualizedIcon2DGrid } from "./VirtualizedIcon2DGrid";
+import { CatalogFilterBar, CatalogResultsContainer } from "./catalog/CatalogFilterBar";
+import { FilterChipScroller } from "./catalog/FilterChipScroller";
 
 interface Icons2DClientProps {
   sets: Icon2DSetInfo[];
@@ -28,10 +30,13 @@ export function Icons2DClient({ sets, totalCount }: Icons2DClientProps) {
   const [debouncedQuery, setDebouncedQuery] = useState(searchParams.get("q") ?? "");
   const [selectedSet, setSelectedSet] = useState(searchParams.get("set") ?? "all");
   const [sortBy, setSortBy] = useState<AssetSortOption>(
-    (searchParams.get("sort") as AssetSortOption) || "relevance",
+    (searchParams.get("sort") as AssetSortOption) || "az",
   );
 
   const [icons, setIcons] = useState<Icon2DItem[]>([]);
+  const [facetSets, setFacetSets] = useState<Array<{ id: string; name: string; count: number }>>(
+    () => sets.map((s) => ({ id: s.id, name: s.name, count: s.count })),
+  );
   const [totalMatches, setTotalMatches] = useState(totalCount);
   const [page, setPage] = useState(1);
   const [hasMore, setHasMore] = useState(false);
@@ -59,7 +64,7 @@ export function Icons2DClient({ sets, totalCount }: Icons2DClientProps) {
     const nextParams = new URLSearchParams();
     if (debouncedQuery.trim()) nextParams.set("q", debouncedQuery.trim());
     if (selectedSet !== "all") nextParams.set("set", selectedSet);
-    if (sortBy !== "relevance") nextParams.set("sort", sortBy);
+    if (sortBy !== "az") nextParams.set("sort", sortBy);
 
     const nextQuery = nextParams.toString();
     const currentQuery = searchParams.toString();
@@ -96,6 +101,15 @@ export function Icons2DClient({ sets, totalCount }: Icons2DClientProps) {
         }));
         setIcons(mapped);
         setTotalMatches(data.total);
+        if (data.facets?.collections) {
+          setFacetSets(
+            data.facets.collections.map((c) => ({
+              id: c.id,
+              name: c.name,
+              count: c.count,
+            })),
+          );
+        }
         setPage(1);
         setHasMore(data.hasMore);
         setSuggestions(data.suggestions ?? []);
@@ -142,244 +156,249 @@ export function Icons2DClient({ sets, totalCount }: Icons2DClientProps) {
     }
   };
 
+  // Derive All count directly from active facet set counts so All, chips, and Showing always agree
+  const allSetsCount = useMemo(
+    () => facetSets.reduce((sum, s) => sum + s.count, 0),
+    [facetSets],
+  );
+
+  const visibleChipOptions = useMemo(
+    () =>
+      facetSets
+        .filter((s) => s.count > 0 || s.id === selectedSet)
+        .map((s) => ({ id: s.id, label: s.name, count: s.count })),
+    [facetSets, selectedSet],
+  );
+
   const activeSetMeta = sets.find((s) => s.id === selectedSet);
 
   return (
     <div className="space-y-6">
-      <div className="sticky top-16 z-30 -mx-4 border-y border-neutral-200/80 bg-[#F5F5F5]/90 px-4 py-4 backdrop-blur-lg sm:mx-0 sm:rounded-3xl sm:border sm:px-5 dark:border-white/10 dark:bg-[#0D0D0D]/90">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-          <SearchBar
-            value={query}
-            onChange={setQuery}
-            placeholder={`Search ${totalCount.toLocaleString()} open-source 2D SVG icons...`}
-          />
+      <CatalogFilterBar
+        topControls={
+          <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
+            <SearchBar
+              value={query}
+              onChange={setQuery}
+              placeholder={`Search ${totalCount.toLocaleString()} open-source 2D SVG icons...`}
+            />
 
-          <div className="flex flex-wrap items-center gap-2">
-            <label htmlFor="select-2d-set" className="sr-only">
-              Filter by icon set
-            </label>
-            <select
-              id="select-2d-set"
-              value={selectedSet}
-              onChange={(e) => setSelectedSet(e.target.value)}
-              className="w-full rounded-2xl border border-neutral-200 bg-white px-4 py-3 text-sm font-medium text-[#121212] shadow-xs transition focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20 sm:w-52 dark:border-white/12 dark:bg-[#141414] dark:text-neutral-100"
-            >
-              <option value="all">All sets ({totalCount})</option>
-              {sets.map((set) => (
-                <option key={set.id} value={set.id}>
-                  {set.name} ({set.count})
-                </option>
-              ))}
-            </select>
-
-            <div className="relative">
-              <label htmlFor="sort-2d-icons" className="sr-only">
-                Sort icons
+            <div className="flex flex-wrap items-center gap-2">
+              <label htmlFor="select-2d-set" className="sr-only">
+                Filter by icon set
               </label>
-              {sortBy === "az" ? (
-                <ArrowDownAZ
-                  className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-neutral-400"
-                  aria-hidden="true"
-                />
-              ) : (
-                <Clock
-                  className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-neutral-400"
-                  aria-hidden="true"
-                />
-              )}
               <select
-                id="sort-2d-icons"
-                value={sortBy}
-                onChange={(e) => setSortBy(e.target.value as AssetSortOption)}
-                className="rounded-2xl border border-neutral-200 bg-white py-3 pr-8 pl-9 text-sm font-medium text-[#121212] shadow-xs transition focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20 dark:border-white/12 dark:bg-[#141414] dark:text-neutral-100"
+                id="select-2d-set"
+                value={selectedSet}
+                onChange={(e) => setSelectedSet(e.target.value)}
+                className="w-full rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-solid)] px-4 py-3 text-sm font-medium text-[var(--color-ink)] shadow-xs transition focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20 sm:w-52"
               >
-                <option value="relevance">Relevance</option>
-                <option value="az">A–Z</option>
-                <option value="popular">Popular</option>
+                <option value="all">All sets ({allSetsCount.toLocaleString()})</option>
+                {facetSets.map((set) => (
+                  <option key={set.id} value={set.id}>
+                    {set.name} ({set.count.toLocaleString()})
+                  </option>
+                ))}
               </select>
+
+              <div className="relative">
+                <label htmlFor="sort-2d-icons" className="sr-only">
+                  Sort icons
+                </label>
+                {sortBy === "az" ? (
+                  <ArrowDownAZ
+                    className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[var(--color-ink-muted)]"
+                    aria-hidden="true"
+                  />
+                ) : (
+                  <Clock
+                    className="pointer-events-none absolute top-1/2 left-3 h-4 w-4 -translate-y-1/2 text-[var(--color-ink-muted)]"
+                    aria-hidden="true"
+                  />
+                )}
+                <select
+                  id="sort-2d-icons"
+                  value={sortBy}
+                  onChange={(e) => setSortBy(e.target.value as AssetSortOption)}
+                  className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-solid)] py-3 pr-8 pl-9 text-sm font-medium text-[var(--color-ink)] shadow-xs transition focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20"
+                >
+                  <option value="az">A–Z</option>
+                  <option value="relevance">Relevance</option>
+                  <option value="popular">Popular</option>
+                </select>
+              </div>
             </div>
           </div>
-        </div>
+        }
+        chips={
+          <FilterChipScroller
+            allCount={allSetsCount}
+            allLabel="All"
+            chips={visibleChipOptions}
+            selectedId={selectedSet}
+            onSelect={setSelectedSet}
+            ariaLabel="Filter 2D icons by source set"
+          />
+        }
+        subRow={
+          <div className="space-y-2.5">
+            {(recentSearches.length > 0 || suggestions.length > 0) && (
+              <div className="flex flex-wrap items-center gap-1.5 text-[11px]">
+                {recentSearches.length > 0 && (
+                  <>
+                    <span className="inline-flex items-center gap-1 font-mono text-[var(--color-ink-muted)]">
+                      <History className="h-3 w-3" aria-hidden="true" />
+                      Recent:
+                    </span>
+                    {recentSearches.map((term) => (
+                      <button
+                        key={term}
+                        type="button"
+                        onClick={() => setQuery(term)}
+                        className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-solid)] px-2 py-0.5 text-[var(--color-ink)] hover:border-violet-400/60"
+                      >
+                        {term}
+                      </button>
+                    ))}
+                    <button
+                      type="button"
+                      onClick={clearRecentSearches}
+                      className="ml-1 text-[var(--color-ink-muted)] underline hover:text-[var(--color-ink)]"
+                    >
+                      Clear
+                    </button>
+                  </>
+                )}
 
-        <div className="mt-3.5 flex items-center gap-2 overflow-x-auto pb-1">
-          <button
-            type="button"
-            onClick={() => setSelectedSet("all")}
-            className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
-              selectedSet === "all"
-                ? "bg-[#121212] text-white dark:bg-white dark:text-[#121212]"
-                : "border border-neutral-200 bg-white text-neutral-700 hover:border-neutral-300 dark:border-white/12 dark:bg-[#141414] dark:text-neutral-300"
-            }`}
-          >
-            All ({totalCount})
-          </button>
-          {sets.map((set) => (
-            <button
-              key={set.id}
-              type="button"
-              onClick={() => setSelectedSet(set.id)}
-              className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition ${
-                selectedSet === set.id
-                  ? "bg-[#121212] text-white dark:bg-white dark:text-[#121212]"
-                  : "border border-neutral-200 bg-white text-neutral-700 hover:border-neutral-300 dark:border-white/12 dark:bg-[#141414] dark:text-neutral-300"
-              }`}
-            >
-              {set.name} ({set.count})
-            </button>
-          ))}
-        </div>
+                {!query.trim() && suggestions.length > 0 && (
+                  <>
+                    <span className="ml-2 inline-flex items-center gap-1 font-mono text-[var(--color-ink-muted)]">
+                      <Sparkles className="h-3 w-3 text-violet-500" aria-hidden="true" />
+                      Popular:
+                    </span>
+                    {suggestions.slice(0, 5).map((term) => (
+                      <button
+                        key={term}
+                        type="button"
+                        onClick={() => setQuery(term)}
+                        className="rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-solid)] px-2 py-0.5 text-[var(--color-ink)] hover:border-violet-400/60"
+                      >
+                        {term}
+                      </button>
+                    ))}
+                  </>
+                )}
+              </div>
+            )}
 
-        {(recentSearches.length > 0 || suggestions.length > 0) && (
-          <div className="mt-2.5 flex flex-wrap items-center gap-1.5 text-[11px]">
-            {recentSearches.length > 0 && (
-              <>
-                <span className="inline-flex items-center gap-1 font-mono text-neutral-500 dark:text-neutral-400">
-                  <History className="h-3 w-3" aria-hidden="true" />
-                  Recent:
-                </span>
-                {recentSearches.map((term) => (
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--color-ink-muted)]">
+              <p className="font-mono">
+                Showing{" "}
+                <span className="font-semibold text-[var(--color-ink)]">
+                  {loading ? "..." : icons.length.toLocaleString()}
+                </span>{" "}
+                of {totalMatches.toLocaleString()} icons
+                {activeSetMeta
+                  ? ` · ${activeSetMeta.name} (${activeSetMeta.license})`
+                  : ""}
+              </p>
+              <div className="flex flex-wrap items-center gap-3">
+                {!loading && icons.length > 0 && (
                   <button
-                    key={term}
                     type="button"
-                    onClick={() => setQuery(term)}
-                    className="rounded-lg border border-neutral-200 bg-white px-2 py-0.5 text-neutral-700 hover:border-violet-400/60 dark:border-white/10 dark:bg-[#161616] dark:text-neutral-300"
+                    onClick={() =>
+                      selectMany(
+                        icons.map((i) => ({
+                          slug: i.slug,
+                          name: i.name,
+                          set: i.set,
+                          svgPath: i.svgPath,
+                          license: i.license,
+                        })),
+                      )
+                    }
+                    className="font-semibold text-[var(--color-ink)] underline decoration-neutral-400/50 underline-offset-2 hover:text-violet-600 dark:hover:text-violet-300"
                   >
-                    {term}
+                    Select all visible ({icons.length})
                   </button>
-                ))}
+                )}
+                {selected.length > 0 && (
+                  <button
+                    type="button"
+                    onClick={clearAll}
+                    className="font-semibold text-rose-600 hover:text-rose-500 dark:text-rose-400"
+                  >
+                    Clear ({selected.length})
+                  </button>
+                )}
+                <Link
+                  href="/credits"
+                  className="font-semibold text-violet-600 hover:text-violet-500 dark:text-violet-400"
+                >
+                  View all licenses &amp; credits →
+                </Link>
+              </div>
+            </div>
+          </div>
+        }
+      />
+
+      <CatalogResultsContainer>
+        {loading ? (
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8">
+            {Array.from({ length: 24 }).map((_, index) => (
+              <div
+                key={index}
+                aria-hidden="true"
+                className="h-[132px] animate-pulse rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface-solid)] p-3"
+              />
+            ))}
+          </div>
+        ) : icons.length > 0 ? (
+          <>
+            <VirtualizedIcon2DGrid icons={icons} />
+            {hasMore && (
+              <div className="flex justify-center pt-4">
                 <button
                   type="button"
-                  onClick={clearRecentSearches}
-                  className="ml-1 text-neutral-400 underline hover:text-neutral-600 dark:hover:text-neutral-200"
+                  onClick={handleLoadMore}
+                  disabled={loadingMore}
+                  className="inline-flex items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-surface-solid)] px-6 py-3 text-sm font-semibold text-[var(--color-ink)] shadow-xs transition hover:border-violet-400/60 disabled:opacity-60"
                 >
-                  Clear
+                  {loadingMore && (
+                    <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+                  )}
+                  <span>
+                    {loadingMore
+                      ? "Loading..."
+                      : `Load more (${(totalMatches - icons.length).toLocaleString()} remaining)`}
+                  </span>
                 </button>
-              </>
+              </div>
             )}
-
-            {!query.trim() && suggestions.length > 0 && (
-              <>
-                <span className="ml-2 inline-flex items-center gap-1 font-mono text-neutral-500 dark:text-neutral-400">
-                  <Sparkles className="h-3 w-3 text-violet-500" aria-hidden="true" />
-                  Popular:
-                </span>
-                {suggestions.slice(0, 5).map((term) => (
-                  <button
-                    key={term}
-                    type="button"
-                    onClick={() => setQuery(term)}
-                    className="rounded-lg border border-neutral-200 bg-white px-2 py-0.5 text-neutral-700 hover:border-violet-400/60 dark:border-white/10 dark:bg-[#161616] dark:text-neutral-300"
-                  >
-                    {term}
-                  </button>
-                ))}
-              </>
-            )}
+          </>
+        ) : (
+          <div className="rounded-3xl border border-dashed border-[var(--color-border)] bg-[var(--color-surface-solid)] px-6 py-16 text-center">
+            <p className="text-base font-bold text-[var(--color-ink)]">
+              No 2D icons matched &ldquo;{query}&rdquo;
+            </p>
+            <p className="mt-1 text-sm text-[var(--color-ink-muted)]">
+              Try clearing your search or switching icon sets.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setQuery("");
+                setSelectedSet("all");
+                setSortBy("az");
+              }}
+              className="mt-4 rounded-full bg-[#0f172a] px-4 py-2 text-xs font-semibold text-white dark:bg-white dark:text-[#08090e]"
+            >
+              Reset filters
+            </button>
           </div>
         )}
-
-        <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-neutral-600 dark:text-neutral-400">
-          <p className="font-mono">
-            Showing{" "}
-            <span className="font-semibold text-[#121212] dark:text-white">
-              {loading ? "..." : icons.length.toLocaleString()}
-            </span>{" "}
-            of {totalMatches.toLocaleString()} icons
-            {activeSetMeta ? ` · ${activeSetMeta.name} (${activeSetMeta.license})` : ""}
-          </p>
-          <div className="flex flex-wrap items-center gap-3">
-            {!loading && icons.length > 0 && (
-              <button
-                type="button"
-                onClick={() =>
-                  selectMany(
-                    icons.map((i) => ({
-                      slug: i.slug,
-                      name: i.name,
-                      set: i.set,
-                      svgPath: i.svgPath,
-                      license: i.license,
-                    })),
-                  )
-                }
-                className="font-semibold text-neutral-700 underline decoration-neutral-400/50 underline-offset-2 hover:text-[#121212] dark:text-neutral-300 dark:hover:text-white"
-              >
-                Select all visible ({icons.length})
-              </button>
-            )}
-            {selected.length > 0 && (
-              <button
-                type="button"
-                onClick={clearAll}
-                className="font-semibold text-rose-600 hover:text-rose-500 dark:text-rose-400"
-              >
-                Clear ({selected.length})
-              </button>
-            )}
-            <Link
-              href="/credits"
-              className="font-semibold text-violet-600 hover:text-violet-500 dark:text-violet-400"
-            >
-              View all licenses &amp; credits →
-            </Link>
-          </div>
-        </div>
-      </div>
-
-      {loading ? (
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8">
-          {Array.from({ length: 24 }).map((_, index) => (
-            <div
-              key={index}
-              aria-hidden="true"
-              className="h-[132px] animate-pulse rounded-2xl border border-neutral-200/80 bg-white p-3 dark:border-white/10 dark:bg-[#141414]"
-            />
-          ))}
-        </div>
-      ) : icons.length > 0 ? (
-        <>
-          <VirtualizedIcon2DGrid icons={icons} />
-          {hasMore && (
-            <div className="flex justify-center pt-4">
-              <button
-                type="button"
-                onClick={handleLoadMore}
-                disabled={loadingMore}
-                className="inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-6 py-3 text-sm font-semibold text-[#121212] shadow-xs transition hover:border-violet-400/60 disabled:opacity-60 dark:border-white/15 dark:bg-[#141414] dark:text-white"
-              >
-                {loadingMore && (
-                  <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
-                )}
-                <span>
-                  {loadingMore
-                    ? "Loading..."
-                    : `Load more (${(totalMatches - icons.length).toLocaleString()} remaining)`}
-                </span>
-              </button>
-            </div>
-          )}
-        </>
-      ) : (
-        <div className="rounded-3xl border border-dashed border-neutral-300 bg-white px-6 py-16 text-center dark:border-white/15 dark:bg-[#141414]">
-          <p className="text-base font-bold text-[#121212] dark:text-white">
-            No 2D icons matched &ldquo;{query}&rdquo;
-          </p>
-          <p className="mt-1 text-sm text-neutral-600 dark:text-neutral-400">
-            Try clearing your search or switching icon sets.
-          </p>
-          <button
-            type="button"
-            onClick={() => {
-              setQuery("");
-              setSelectedSet("all");
-              setSortBy("relevance");
-            }}
-            className="mt-4 rounded-full bg-[#121212] px-4 py-2 text-xs font-semibold text-white dark:bg-white dark:text-[#121212]"
-          >
-            Reset filters
-          </button>
-        </div>
-      )}
+      </CatalogResultsContainer>
 
       <Bulk2DTray />
     </div>

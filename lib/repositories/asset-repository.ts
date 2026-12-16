@@ -1,5 +1,5 @@
 import { getServerEnv } from "@/lib/env";
-import { getAllIcons } from "@/lib/icons";
+import { getAllIcons, getAllSources } from "@/lib/icons";
 import { get2DSets, getAll2DIcons } from "@/lib/icons-2d";
 import { SupabaseAssetRepository } from "@/lib/repositories/supabase-asset-repository";
 import { isSupabaseConfigured } from "@/lib/supabase/client";
@@ -21,23 +21,31 @@ function buildUnifiedCatalog(): {
   assets: UnifiedAsset[];
   collections: CollectionRecord[];
 } {
-  const icons3D = getAllIcons();
+  const icons3D = getAllIcons({ includeUnpublished: true });
+  const sources3D = getAllSources();
+  const source3DLookup = new Map(sources3D.map((s) => [s.id, s]));
   const icons2D = getAll2DIcons();
   const sets2D = get2DSets();
   const setLookup = new Map(sets2D.map((s) => [s.id, s]));
 
   const unified3D: UnifiedAsset[] = icons3D.map((icon, idx) => {
     const hasModel = Boolean(icon.modelUrl && icon.modelFormat);
-    const formats: UnifiedAsset["availableFormats"] = hasModel
-      ? ["png", "webp", icon.modelFormat!]
-      : ["png", "webp"];
+    const hasSvg = Boolean(icon.svg);
+    const sourceMeta = source3DLookup.get(icon.set);
+    const width = icon.width ?? 2000;
+    const height = icon.height ?? 2000;
+
+    const formats: UnifiedAsset["availableFormats"] = ["png", "webp"];
+    if (hasSvg) formats.push("svg");
+    if (hasModel && icon.modelFormat) formats.push(icon.modelFormat);
+
     const files: UnifiedAsset["files"] = [
       {
         format: "png",
         url: icon.png,
         mimeType: "image/png",
-        width: 2000,
-        height: 2000,
+        width,
+        height,
         isPrimary: true,
       },
       {
@@ -47,6 +55,15 @@ function buildUnifiedCatalog(): {
         width: 500,
         height: 500,
       },
+      ...(hasSvg && icon.svg
+        ? [
+            {
+              format: "svg" as const,
+              url: icon.svg,
+              mimeType: "image/svg+xml",
+            },
+          ]
+        : []),
       ...(hasModel && icon.modelUrl && icon.modelFormat
         ? [
             {
@@ -62,29 +79,38 @@ function buildUnifiedCatalog(): {
         : []),
     ];
 
+    const styleValue: UnifiedAsset["style"] =
+      icon.style === "soft" || icon.style === "3d-color" ? "neumorphic" : "clay";
+
     return {
       id: `3d:${icon.slug}`,
       slug: icon.slug,
       name: icon.name,
       altNames: [icon.slug.replace(/-/g, " ")],
-      description: icon.description,
+      description:
+        icon.description ??
+        `${icon.name} ${icon.style} icon from ${sourceMeta?.name ?? icon.set}.`,
       dimension: "3d",
-      style: "clay",
-      collectionSlug: "claydrop-3d",
-      collectionName: `${SITE_NAME} 3D Clay`,
+      style: styleValue,
+      collectionSlug: icon.set || "original",
+      collectionName: sourceMeta?.name ?? `${SITE_NAME} 3D`,
       categorySlug: icon.category,
       tags: icon.tags,
       availableFormats: formats,
       previewUrl: icon.preview,
       downloadUrl: icon.png,
       files,
-      license: icon.license ?? "Attribution Required",
-      attributionRequired: true,
-      sourceUrl: SITE_URL,
+      license: icon.license ?? sourceMeta?.license ?? "Attribution Required",
+      attributionRequired:
+        icon.attributionRequired ?? sourceMeta?.attributionRequired ?? true,
+      sourceRepo: icon.sourceRepo ?? sourceMeta?.repo,
+      sourceUrl: icon.sourceUrl ?? sourceMeta?.sourceUrl ?? SITE_URL,
+      attributionText: icon.attributionText ?? sourceMeta?.attributionText,
+      redistributionAllowed: sourceMeta?.repackAllowed ?? true,
       figmaUrl: icon.figmaUrl,
-      dimensions: { width: 2000, height: 2000 },
+      dimensions: { width, height },
       featured: icon.featured,
-      popularityScore: icon.featured ? 100 - idx : 50 - idx,
+      popularityScore: icon.featured ? 100 - idx : 50 - (idx % 40),
       createdAt: icon.createdAt,
     };
   });
@@ -123,17 +149,18 @@ function buildUnifiedCatalog(): {
   });
 
   const collections: CollectionRecord[] = [
-    {
-      id: "claydrop-3d",
-      slug: "claydrop-3d",
-      name: `${SITE_NAME} 3D Clay`,
-      description: "Handcrafted 2000×2000 transparent 3D clay icons.",
-      dimension: "3d",
-      license: "Attribution Required",
-      attributionRequired: true,
-      sourceUrl: SITE_URL,
-      count: unified3D.length,
-    },
+    ...sources3D.map((s) => ({
+      id: s.id,
+      slug: s.id,
+      name: s.name,
+      description: s.description,
+      dimension: "3d" as const,
+      license: s.license,
+      attributionRequired: s.attributionRequired,
+      sourceRepo: s.repo,
+      sourceUrl: s.sourceUrl,
+      count: s.count,
+    })),
     ...sets2D.map((set) => ({
       id: set.id,
       slug: set.id,
@@ -200,21 +227,24 @@ export class LocalAssetRepository implements AssetRepository {
     const tokens = qRaw.split(/\s+/).filter(Boolean);
 
     const filtered: Array<{ asset: UnifiedAsset; score: number }> = [];
+    const collectionFacetCounts = new Map<string, number>();
 
     for (const asset of assets) {
       if (dimension !== "all" && asset.dimension !== dimension) continue;
-      if (collection !== "all" && asset.collectionSlug !== collection) continue;
       if (category !== "all" && asset.categorySlug !== category) continue;
       if (format !== "all" && !asset.availableFormats.includes(format)) continue;
       if (style !== "all" && asset.style !== style) continue;
 
-      if (qRaw) {
-        const score = scoreMatch(asset, qRaw, tokens);
-        if (score === 0) continue;
-        filtered.push({ asset, score });
-      } else {
-        filtered.push({ asset, score: asset.popularityScore });
-      }
+      const score = qRaw ? scoreMatch(asset, qRaw, tokens) : asset.popularityScore;
+      if (qRaw && score === 0) continue;
+
+      collectionFacetCounts.set(
+        asset.collectionSlug,
+        (collectionFacetCounts.get(asset.collectionSlug) ?? 0) + 1,
+      );
+
+      if (collection !== "all" && asset.collectionSlug !== collection) continue;
+      filtered.push({ asset, score });
     }
 
     filtered.sort((a, b) => {
@@ -251,10 +281,13 @@ export class LocalAssetRepository implements AssetRepository {
       totalPages,
       hasMore: safePage < totalPages,
       facets: {
-        collections:
-          dimension === "all"
-            ? collections
-            : collections.filter((c) => c.dimension === dimension),
+        collections: (dimension === "all"
+          ? collections
+          : collections.filter((c) => c.dimension === dimension)
+        ).map((c) => ({
+          ...c,
+          count: collectionFacetCounts.get(c.id) ?? 0,
+        })),
         formats: ["svg", "png", "webp"],
       },
       suggestions,

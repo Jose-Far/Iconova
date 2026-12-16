@@ -171,6 +171,7 @@ export function Bulk2DTray() {
             type="button"
             onClick={() => handleStartExport()}
             disabled={submitting}
+            data-cursor="download"
             className="inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-violet-600 to-blue-600 px-3.5 py-1.5 text-xs font-semibold text-white shadow-sm transition hover:from-violet-500 hover:to-blue-500 disabled:opacity-60"
           >
             {submitting ? (
